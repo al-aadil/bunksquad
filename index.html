@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#060b14" />
-  <title>BunkSquad ❄️ Even Sem 2026–27</title>
+  <title>BunkSquad ❄️</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,12 +86,12 @@
     </div>
     <div class="text-center">
       <h1 class="text-xl font-extrabold tracking-tight text-white">BunkSquad ❄️</h1>
-      <p class="text-xs text-slate-400 mt-1">NITPY Even Sem 2026–27 · Connecting...</p>
+      <p class="text-xs text-slate-400 mt-1">Connecting...</p>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- AUTHENTICATION SCREEN (@nitpy.ac.in ONLY)                             -->
+  <!-- AUTHENTICATION SCREEN (COLLEGE MAIL ID ONLY)                          -->
   <!-- ===================================================================== -->
   <div id="auth-screen" class="hidden relative z-10 min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
     <div class="text-center mb-6">
@@ -102,10 +101,10 @@
         </svg>
       </div>
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-[11px] font-bold text-sky-300 mb-2">
-        <span>❄️ Even Sem 2026–27</span>
+        <span>❄️ Smart 75% Tracker</span>
       </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white">BunkSquad</h1>
-      <p class="text-xs text-slate-400 mt-1.5">Strict 75% per-subject tracker · Exclusively for <span class="text-sky-300 font-semibold">@nitpy.ac.in</span></p>
+      <p class="text-xs text-slate-400 mt-1.5">Login with your <span class="text-sky-300 font-semibold">college mail ID</span> to continue</p>
     </div>
 
     <div class="frost-card rounded-3xl p-6 shadow-2xl">
@@ -129,8 +128,8 @@
             class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">College Email ID</label>
-          <input id="auth-email" type="email" required placeholder="ee26b1004@nitpy.ac.in"
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">College Mail ID</label>
+          <input id="auth-email" type="email" required placeholder="Login with your college mail ID"
             class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition" />
         </div>
         <div>
@@ -140,7 +139,7 @@
         </div>
         <button id="auth-submit-btn" type="submit"
           class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition">
-          Sign In with College ID
+          Login with College Mail ID
         </button>
       </form>
 
@@ -157,12 +156,12 @@
           <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
           <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
         </svg>
-        Continue with NITPY Google
+        Login with College Mail ID
       </button>
     </div>
 
     <p class="text-center text-[11px] text-slate-500 mt-5 px-4 leading-relaxed">
-      Only verified <span class="text-slate-300 font-semibold">@nitpy.ac.in</span> accounts are permitted. Your attendance data stays 100% private.
+      Only official college mail IDs are allowed to sign in.
     </p>
   </div>
 
@@ -182,7 +181,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-sm font-extrabold tracking-tight text-white truncate">BunkSquad</h1>
-            <p class="text-[10px] font-semibold text-sky-300/90 truncate">❄️ Even Sem 2026–27</p>
+            <p class="text-[10px] font-semibold text-sky-300/90 truncate">❄️ 75% Attendance Tracker</p>
           </div>
         </div>
 
@@ -200,7 +199,7 @@
         </div>
       </div>
 
-      <!-- Student Identity Bar (Name + Roll No + Admin Badge) -->
+      <!-- Student Identity Bar -->
       <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/75 border border-sky-500/15">
         <div class="flex items-center gap-2 min-w-0">
           <span id="header-student-name" class="text-xs font-bold text-white truncate">Student</span>
@@ -229,7 +228,7 @@
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <span id="countdown-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="countdown-label" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Next Class</span>
+                <span id="countdown-label" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Status</span>
               </div>
               <h2 id="countdown-subject" class="text-sm font-bold text-white truncate mt-1">Checking schedule...</h2>
               <p id="countdown-time-range" class="text-xs text-slate-400 mt-0.5">--:--</p>
@@ -261,23 +260,29 @@
 
           <button id="btn-jump-day1" onclick="window.jumpToSemStart()"
             class="hidden w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
-            <span>Jump to Day 1 (Jan 4, 2027)</span>
+            <span>Preview Day 1 (Jan 4, 2027)</span>
           </button>
         </div>
 
         <!-- Holiday / Exam Banner -->
         <div id="today-event-banner" class="hidden rounded-2xl p-3.5 border"></div>
 
-        <!-- Day Heading -->
-        <div class="flex items-center justify-between pt-0.5">
-          <div>
-            <h3 id="today-heading" class="text-base font-bold text-white">Classes</h3>
+        <!-- Day Heading + Admin-Only Extra Class Button -->
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <div class="min-w-0">
+            <h3 id="today-heading" class="text-base font-bold text-white truncate">Classes</h3>
             <p id="today-date-sub" class="text-xs text-slate-400"></p>
           </div>
-          <span id="today-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">0 slots</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-today-extra-class" onclick="window.openExtraClassModal()"
+              class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-[11px] font-bold active:scale-95 transition">
+              + Extra Class
+            </button>
+            <span id="today-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">0 slots</span>
+          </div>
         </div>
 
-        <!-- Today's Class Cards -->
+        <!-- Today's Class Cards / Holiday View -->
         <div id="today-list" class="space-y-3"></div>
       </section>
 
@@ -320,7 +325,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-lg font-bold text-white">Weekly Timetable</h2>
-            <p class="text-xs text-slate-400">Mon–Fri · NITPY First Year</p>
+            <p class="text-xs text-slate-400">Mon–Fri · Class Schedule</p>
           </div>
           <button onclick="window.openSlotModal()"
             class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-sky-500/20 active:scale-95 transition">
@@ -341,30 +346,30 @@
         <!-- Slots List -->
         <div id="timetable-list" class="space-y-2.5"></div>
 
-        <!-- Collapsible Academic Calendar Overview -->
+        <!-- Collapsible Holidays & Exam Dates Overview -->
         <div class="pt-2">
           <details class="group frost-card rounded-2xl overflow-hidden">
             <summary class="p-4 flex items-center justify-between cursor-pointer list-none select-none">
               <div>
-                <h3 class="text-sm font-bold text-white">Academic Calendar (Jan–May 2027)</h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Official Holidays, Admin Holidays &amp; Exam Dates</p>
+                <h3 class="text-sm font-bold text-white">Holidays &amp; Exam Dates</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Official holidays, sudden offs &amp; exam schedule</p>
               </div>
               <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
             </summary>
-            <div id="calendar-timeline" class="px-4 pb-4 space-y-2 border-t border-slate-800/80 pt-3"></div>
+            <div id="dates-timeline" class="px-4 pb-4 space-y-2 border-t border-slate-800/80 pt-3"></div>
           </details>
         </div>
       </section>
 
       <!-- ================================================================ -->
-      <!-- TAB 4: ALERTS & PROFILE                                          -->
+      <!-- TAB 4: ALERTS & PROFILE (NO RESET BUTTON)                        -->
       <!-- ================================================================ -->
       <section id="tab-settings" class="hidden tab-fade space-y-4">
         <div>
           <h2 class="text-lg font-bold text-white">Alerts &amp; Profile</h2>
-          <p class="text-xs text-slate-400">Student ID, 10-min reminders &amp; calendar export</p>
+          <p class="text-xs text-slate-400">Student ID, 10-min reminders &amp; offline alerts</p>
         </div>
 
         <!-- Student Profile Card -->
@@ -376,7 +381,7 @@
                 <span id="profile-roll" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-300">ROLLNO</span>
                 <span id="profile-admin-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300">👑 ADMIN</span>
               </div>
-              <p id="profile-email" class="text-xs text-slate-400 truncate mt-1">student@nitpy.ac.in</p>
+              <p id="profile-email" class="text-xs text-slate-400 truncate mt-1">student@college.ac.in</p>
             </div>
             <button onclick="window.toggleInlineNameEdit()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-semibold text-slate-300 active:scale-95 transition">
               Edit Name
@@ -437,7 +442,7 @@
           </div>
         </div>
 
-        <!-- 1-Tap Offline-Proof .ics Calendar Export -->
+        <!-- 1-Tap Offline-Proof .ics Schedule Export -->
         <div class="bg-gradient-to-br from-emerald-950/60 via-slate-900/90 to-sky-950/50 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-start gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
@@ -451,7 +456,7 @@
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">BEST</span>
               </div>
               <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                Downloads <code class="text-emerald-300">bunksquad-even-sem-2027.ics</code> (Jan 4 – Apr 30, 2027), skipping all official &amp; admin holidays with <strong>10-min prior alarms</strong> even when locked.
+                Downloads <code class="text-emerald-300">bunksquad-schedule-2027.ics</code> (Jan 4 – Apr 30, 2027), skipping holidays and including <strong>10-min prior alarms</strong> even when locked.
               </p>
             </div>
           </div>
@@ -461,57 +466,125 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
-            Download Semester Calendar (.ics)
+            Download Phone Reminders (.ics)
           </button>
         </div>
 
-        <!-- Semester Budget Toggle & Reset -->
-        <div class="frost-card rounded-2xl p-4 space-y-4">
+        <!-- Bunk Budget Setting (No Reset Button) -->
+        <div class="frost-card rounded-2xl p-4">
           <div class="flex items-center justify-between gap-3">
             <div>
               <h3 class="text-xs font-bold text-white">Exclude Exam &amp; Event Days</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">Excludes CA-1, CA-2, FA-Lab, Sports Day &amp; GYANITH'27 from semester bunk budget.</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Excludes CA-1, CA-2, FA-Lab, Sports Day &amp; GYANITH'27 from bunk budget.</p>
             </div>
             <button id="btn-toggle-exclude" onclick="window.toggleExcludeExamDays()"
               class="w-12 h-7 rounded-full bg-sky-500 p-1 transition-colors shrink-0 flex items-center">
               <span id="toggle-exclude-knob" class="w-5 h-5 rounded-full bg-slate-950 translate-x-5 transition-transform"></span>
             </button>
           </div>
-
-          <div class="border-t border-slate-800 pt-3.5 flex items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xs font-bold text-white">Reset to NITPY Defaults</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">Restores all 9 subjects (0/0) &amp; Mon–Fri timetable.</p>
-            </div>
-            <button onclick="window.openResetModal()"
-              class="shrink-0 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold active:scale-95 transition">
-              Reset
-            </button>
-          </div>
         </div>
       </section>
 
       <!-- ================================================================ -->
-      <!-- TAB 5: EXCLUSIVE ADMIN PANEL (ee26b1004@nitpy.ac.in ONLY)        -->
+      <!-- TAB 5: EXCLUSIVE ADMIN PANEL                                     -->
       <!-- ================================================================ -->
       <section id="tab-admin" class="hidden tab-fade space-y-4">
         <div class="flex items-center justify-between">
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg font-bold text-white">Admin Command</h2>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300">👑 EE26B1004</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300">👑 ADMIN</span>
             </div>
-            <p class="text-xs text-slate-400">Live squad broadcast, sudden holidays &amp; roster</p>
+            <p class="text-xs text-slate-400">Proxy attendance, extra classes, broadcasts &amp; holidays</p>
           </div>
         </div>
 
         <!-- Permission Helper Banner (shown only if Firestore rules not yet updated) -->
-        <div id="admin-rules-hint" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs space-y-2">
-          <p class="font-bold text-amber-300">⚠️ Firestore Rules Update Needed for Admin Sync</p>
-          <p class="text-[11px] leading-relaxed">Your personal attendance works fine, but to publish broadcasts, sudden holidays, and view the squad roster, update your Firestore Rules in Firebase Console to allow <code class="text-amber-300">config</code> and <code class="text-amber-300">members</code>.</p>
+        <div id="admin-rules-hint" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs space-y-1.5">
+          <p class="font-bold text-amber-300">⚠️ Firestore Rules Update Needed</p>
+          <p class="text-[11px] leading-relaxed">Update your Firestore Rules in Firebase Console so Admin can write <code class="text-amber-300">config</code>, read <code class="text-amber-300">members</code>, and update other students' <code class="text-amber-300">users</code> docs.</p>
         </div>
 
-        <!-- 1. Live Squad Broadcast Banner Manager -->
+        <!-- 1. MARK ATTENDANCE FOR ANOTHER STUDENT (ADMIN PROXY) -->
+        <div class="frost-card rounded-2xl p-4 space-y-3 border-amber-500/25">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">📝 Mark Attendance for Student</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Put or edit attendance on behalf of any squad member.</p>
+            </div>
+            <button onclick="window.refreshProxyData()" class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-semibold text-sky-300 active:scale-95 transition">
+              Refresh
+            </button>
+          </div>
+
+          <div class="space-y-2">
+            <select id="admin-proxy-student" onchange="window.onProxyStudentChange(this.value)"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none">
+              <option value="">-- Select a squad member --</option>
+            </select>
+
+            <div class="grid grid-cols-2 gap-2">
+              <input id="admin-proxy-date" type="date" onchange="window.onProxyDateChange(this.value)"
+                class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none" />
+              <div class="grid grid-cols-2 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+                <button id="proxy-mode-date" onclick="window.setProxyViewMode('date')" class="py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300 transition">By Date</button>
+                <button id="proxy-mode-subjects" onclick="window.setProxyViewMode('subjects')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 transition">Subjects</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-proxy-workspace" class="space-y-2.5 pt-1">
+            <p class="text-[11px] text-slate-500 text-center py-3">Select a student above to manage their attendance.</p>
+          </div>
+        </div>
+
+        <!-- 2. EXTRA / COMPENSATION CLASS MANAGER (PUBLISHED TO ALL) -->
+        <div class="frost-card rounded-2xl p-4 space-y-3 border-violet-500/25">
+          <div>
+            <h3 class="text-sm font-bold text-white">⚡ Extra / Compensation Class</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Publish a compensation class for a cancelled slot — appears automatically for everyone.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-400 mb-1">Date</label>
+                <input id="admin-extra-date" type="date"
+                  class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-400 mb-1">Subject</label>
+                <select id="admin-extra-subject"
+                  class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white focus:border-violet-400 focus:outline-none"></select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-400 mb-1">Start Time</label>
+                <input id="admin-extra-start" type="time" value="15:00"
+                  class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-400 mb-1">End Time</label>
+                <input id="admin-extra-end" type="time" value="16:15"
+                  class="w-full px-2.5 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white focus:border-violet-400 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-400 mb-1">Note / Reason</label>
+              <input id="admin-extra-note" type="text" placeholder="Compensation for cancelled class"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none" />
+            </div>
+            <button onclick="window.publishExtraClassFromAdmin()"
+              class="w-full py-2.5 rounded-xl bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/40 text-violet-200 font-bold text-xs active:scale-95 transition">
+              + Publish Extra Class to Everyone
+            </button>
+          </div>
+
+          <div id="admin-extra-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- 3. LIVE SQUAD BROADCAST BANNER MANAGER -->
         <div class="frost-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-white">📢 Live Squad Broadcast</h3>
@@ -534,11 +607,11 @@
           </div>
         </div>
 
-        <!-- 2. Global Sudden Holidays Manager -->
+        <!-- 4. GLOBAL SUDDEN HOLIDAYS MANAGER -->
         <div class="frost-card rounded-2xl p-4 space-y-3">
           <div>
             <h3 class="text-sm font-bold text-white">🌧️ Global Sudden Holidays</h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">Auto-merges into every student's calendar &amp; bunk budget.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Auto-merges into every student's schedule &amp; bunk budget.</p>
           </div>
           <div class="grid grid-cols-5 gap-2">
             <input id="admin-holiday-date" type="date"
@@ -552,12 +625,12 @@
           <div id="admin-holidays-list" class="space-y-2 pt-1"></div>
         </div>
 
-        <!-- 3. Privacy-Safe Squad Roster -->
+        <!-- 5. SQUAD ROSTER -->
         <div class="frost-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-bold text-white">👥 Squad Roster</h3>
-              <p class="text-[10px] text-emerald-300/90 mt-0.5">🔒 Attendance data remains 100% private per student.</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">Tap any student to load them into Proxy Attendance.</p>
             </div>
             <span id="admin-roster-count" class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300">0</span>
           </div>
@@ -569,7 +642,7 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar (4 cols for students, 5 cols for Admin) -->
+    <!-- Bottom Navigation Bar -->
     <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-[#060b14]/92 backdrop-blur-xl border-t border-sky-500/15 px-2 pt-2 safe-bottom grid grid-cols-4 gap-1">
       <button onclick="window.switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-sky-400 bg-sky-500/15 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -722,17 +795,51 @@
     </div>
   </div>
 
-  <!-- MODAL: CONFIRM RESET -->
-  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Reset to NITPY Defaults?</h3>
-      <p class="text-xs text-slate-400 leading-relaxed">
-        This restores the 9 default subjects (0/0), the Mon–Fri timetable, and clears your daily logs.
-      </p>
-      <div class="flex gap-2 pt-1">
-        <button onclick="window.closeModal('reset-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-xs">Cancel</button>
-        <button onclick="window.confirmResetDefaults()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs">Yes, Reset</button>
+  <!-- MODAL: ADMIN-ONLY ADD EXTRA / COMPENSATION CLASS -->
+  <div id="extra-class-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-violet-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">⚡ Add Extra Class</h3>
+          <p class="text-[11px] text-slate-400">Publishes live to all squad members</p>
+        </div>
+        <button onclick="window.closeModal('extra-class-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
+      <form id="extra-class-form" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Date</label>
+          <input id="modal-extra-date" type="date" required
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-violet-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Subject</label>
+          <select id="modal-extra-subject" required
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-violet-400 focus:outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Start Time</label>
+            <input id="modal-extra-start" type="time" required value="15:00"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">End Time</label>
+            <input id="modal-extra-end" type="time" required value="16:15"
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-violet-400 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Reason / Note</label>
+          <input id="modal-extra-note" type="text" placeholder="Compensation for cancelled class"
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none" />
+        </div>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-sm shadow-lg shadow-violet-500/20 transition">
+          Publish to All Students
+        </button>
+      </form>
     </div>
   </div>
 
@@ -763,7 +870,7 @@
       }
 
       function createFlake(randomY = true) {
-        const depth = Math.random(); // 0 = far, 1 = close
+        const depth = Math.random();
         return {
           x: Math.random() * width,
           y: randomY ? Math.random() * height : -10,
@@ -862,7 +969,6 @@
             if (distSq < radius * radius && distSq > 1) {
               const dist = Math.sqrt(distSq);
               const force = (1 - dist / radius);
-              // Gentle repulsion + swipe carry
               f.pushX += (dx / dist) * force * 0.65 + pointer.vx * force * 0.09;
               f.pushY += (dy / dist) * force * 0.65 + pointer.vy * force * 0.09;
             }
@@ -888,7 +994,6 @@
           ctx.fill();
         }
 
-        // Tap burst mini-flakes
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
           s.x += s.vx;
@@ -944,7 +1049,7 @@
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. EXACT FIREBASE CONFIG & CONSTANTS
+    // 1. FIREBASE CONFIG & CONSTANTS
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCSUHvjblhwJQZkwcW_lD-VgRCiO2EzrNQ",
@@ -963,7 +1068,7 @@
     const db = getFirestore(app);
 
     // =========================================================================
-    // 2. NITPY EVEN SEMESTER 2026–27 DEFAULTS & CALENDAR
+    // 2. TERM SCHEDULE, HOLIDAYS & DEFAULTS
     // =========================================================================
     const SEM_START = '2027-01-04';
     const SEM_END = '2027-04-30';
@@ -997,8 +1102,8 @@
       '2027-04-30': 'FA-Laboratory (Last Working Day)'
     };
 
-    const BASE_CALENDAR_TIMELINE = [
-      { start: '2027-01-04', end: '2027-01-04', title: 'Commencement of Classes', type: 'milestone' },
+    const BASE_DATES_TIMELINE = [
+      { start: '2027-01-04', end: '2027-01-04', title: 'Classes Begin', type: 'milestone' },
       { start: '2027-01-14', end: '2027-01-14', title: 'Makar Sankranti', type: 'holiday' },
       { start: '2027-01-15', end: '2027-01-15', title: 'Pongal', type: 'holiday' },
       { start: '2027-01-26', end: '2027-01-26', title: 'Republic Day', type: 'holiday' },
@@ -1073,15 +1178,35 @@
       return new Date(y, m - 1, d);
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     // Application State
     let currentUser = null;
     let isAdminUser = false;
     let state = createDefaultData();
     let globalBroadcast = null;
-    let adminHolidays = []; // [{ date: 'YYYY-MM-DD', name: '...' }]
-    let squadRoster = [];
+    let adminHolidays = [];       // [{ date: 'YYYY-MM-DD', name: '...' }]
+    let adminExtraClasses = [];   // [{ id, date, subjectId, subjectCode, subjectName, startTime, endTime, note }]
+    let squadRoster = [];         // [{ uid, name, rollNo, email, lastSeen }]
+
+    // Admin Proxy Attendance State
+    let proxyTargetUid = '';
+    let proxyTargetMember = null;
+    let proxyTargetState = null;
+    let proxyDateKey = toDateKey(new Date()) < SEM_START ? SEM_START : toDateKey(new Date());
+    let proxyViewMode = 'date'; // 'date' | 'subjects'
+
+    let unsubUserDoc = null;
     let unsubBroadcast = null;
     let unsubHolidays = null;
+    let unsubExtraClasses = null;
 
     let activeTab = 'today';
     let selectedDateKey = toDateKey(new Date());
@@ -1092,9 +1217,9 @@
     let notifiedKeys = new Set();
 
     // =========================================================================
-    // 3. IDENTITY & MERGED HOLIDAY HELPERS
+    // 3. IDENTITY & MERGED SCHEDULE HELPERS
     // =========================================================================
-    function isNitpyEmail(email) {
+    function isAllowedCollegeEmail(email) {
       return typeof email === 'string' && email.trim().toLowerCase().endsWith(ALLOWED_DOMAIN);
     }
 
@@ -1115,6 +1240,38 @@
         if (h?.date && h?.name) merged[h.date] = h.name;
       });
       return merged;
+    }
+
+    function findSubjectInState(targetState, subjectId, fallbackCode = '') {
+      return targetState.subjects.find(s => s.id === subjectId)
+        || (fallbackCode ? targetState.subjects.find(s => s.code.toUpperCase() === fallbackCode.toUpperCase()) : null);
+    }
+
+    function getDayStatus(dateKey) {
+      const d = parseDateKey(dateKey);
+      const dow = d.getDay();
+      const holidays = getMergedHolidaysMap();
+      const isBeforeSem = dateKey < SEM_START;
+      const isAfterSem = dateKey > SEM_END;
+      const holidayName = holidays[dateKey] || null;
+      const isWeekend = (dow === 0 || dow === 6);
+      const isRegularWorkingDay = !isBeforeSem && !isAfterSem && !holidayName && !isWeekend;
+      return { d, dow, isBeforeSem, isAfterSem, holidayName, isWeekend, isRegularWorkingDay };
+    }
+
+    function getCombinedSlotsForDate(targetState, dateKey) {
+      const info = getDayStatus(dateKey);
+      const regular = info.isRegularWorkingDay
+        ? targetState.timetable
+            .filter(sl => sl.day === info.dow)
+            .map(sl => ({ ...sl, isExtra: false }))
+        : [];
+
+      const extras = adminExtraClasses
+        .filter(ec => ec.date === dateKey)
+        .map(ec => ({ ...ec, isExtra: true }));
+
+      return [...regular, ...extras].sort((a, b) => a.startTime.localeCompare(b.startTime));
     }
 
     // =========================================================================
@@ -1157,7 +1314,7 @@
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
     // =========================================================================
-    // 5. FIRESTORE SYNC (EXACT PATH: users/{uid}/appData/state)
+    // 5. FIRESTORE SYNC (users/{uid}/appData/state + live listeners)
     // =========================================================================
     function getUserDocRef(uid) {
       return doc(db, 'users', uid, 'appData', 'state');
@@ -1193,26 +1350,38 @@
       }
     }
 
-    async function loadCloudState(uid) {
+    async function initUserRealtimeSync(uid) {
+      if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
       setSyncPill('saving');
+
       try {
-        const snap = await getDoc(getUserDocRef(uid));
-        if (snap.exists()) {
-          state = normalizeState(snap.data());
+        const ref = getUserDocRef(uid);
+        const initialSnap = await getDoc(ref);
+        if (initialSnap.exists()) {
+          state = normalizeState(initialSnap.data());
         } else {
           state = createDefaultData();
-          await setDoc(getUserDocRef(uid), { ...state, updatedAt: Date.now() });
+          await setDoc(ref, { ...state, updatedAt: Date.now() });
         }
         setSyncPill('synced');
+        renderAll();
+
+        // Live sync so if Admin marks attendance for this student, it appears immediately
+        unsubUserDoc = onSnapshot(ref, (snap) => {
+          if (snap.exists()) {
+            state = normalizeState(snap.data());
+            setSyncPill('synced');
+            renderAll();
+          }
+        }, () => { /* ignore transient listener error */ });
       } catch (err) {
         console.error('Firestore load error:', err);
         setSyncPill('error');
         showToast('Could not load cloud data.', 'error');
+        renderAll();
       }
-      renderAll();
     }
 
-    // Privacy-safe directory registration (ZERO attendance numbers)
     async function registerMemberDirectory() {
       if (!currentUser) return;
       try {
@@ -1240,7 +1409,7 @@
               if (inp && !inp.value) inp.value = globalBroadcast.message;
             }
           },
-          () => { /* Rules not yet updated for config */ }
+          () => {}
         );
 
         unsubHolidays = onSnapshot(
@@ -1250,7 +1419,20 @@
             renderAll();
             if (isAdminUser) renderAdminHolidaysList();
           },
-          () => { /* Rules not yet updated for config */ }
+          () => {}
+        );
+
+        unsubExtraClasses = onSnapshot(
+          doc(db, 'config', 'extraClasses'),
+          (snap) => {
+            adminExtraClasses = (snap.exists() && Array.isArray(snap.data().list)) ? snap.data().list : [];
+            renderAll();
+            if (isAdminUser) {
+              renderAdminExtraClassesList();
+              if (proxyTargetUid && proxyTargetState) renderProxyWorkspace();
+            }
+          },
+          () => {}
         );
       } catch {
         // Ignore gracefully
@@ -1260,10 +1442,11 @@
     function stopGlobalConfigListeners() {
       if (unsubBroadcast) { unsubBroadcast(); unsubBroadcast = null; }
       if (unsubHolidays) { unsubHolidays(); unsubHolidays = null; }
+      if (unsubExtraClasses) { unsubExtraClasses(); unsubExtraClasses = null; }
     }
 
     // =========================================================================
-    // 6. AUTHENTICATION FLOW (STRICT @nitpy.ac.in ONLY)
+    // 6. AUTHENTICATION FLOW (COLLEGE MAIL ID ONLY)
     // =========================================================================
     window.setAuthMode = (mode) => {
       authMode = mode;
@@ -1277,13 +1460,13 @@
       if (mode === 'signin') {
         signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-slate-800 text-white shadow transition';
         signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-slate-200 transition';
-        submitBtn.textContent = 'Sign In with College ID';
+        submitBtn.textContent = 'Login with College Mail ID';
         nameWrap.classList.add('hidden');
         nameInput.required = false;
       } else {
         signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-slate-800 text-white shadow transition';
         signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-slate-200 transition';
-        submitBtn.textContent = 'Create College Account';
+        submitBtn.textContent = 'Create Account';
         nameWrap.classList.remove('hidden');
         nameInput.required = true;
       }
@@ -1298,14 +1481,14 @@
     function friendlyAuthError(err) {
       const code = err?.code || '';
       if (code.includes('unauthorized-domain')) {
-        return `Domain (${window.location.hostname}) not authorized in Firebase Authentication → Settings → Authorized domains.`;
+        return `Domain (${window.location.hostname}) not authorized in Firebase Authentication → Authorized domains.`;
       }
-      if (code.includes('popup-blocked')) return 'Popup blocked. Open this link in Chrome (not WhatsApp browser).';
-      if (code.includes('popup-closed-by-user')) return 'Google sign-in popup was closed.';
+      if (code.includes('popup-blocked')) return 'Popup blocked. Open this link in Chrome (not in-app browser).';
+      if (code.includes('popup-closed-by-user')) return 'Sign-in popup was closed.';
       if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
-        return 'Invalid email or password. Double-check or switch to Create Account.';
+        return 'Invalid college mail ID or password. Double-check or switch to Create Account.';
       }
-      if (code.includes('email-already-in-use')) return 'This college email already has an account. Switch to Sign In.';
+      if (code.includes('email-already-in-use')) return 'This college mail ID already has an account. Switch to Sign In.';
       if (code.includes('weak-password')) return 'Password must be at least 6 characters.';
       return err?.message || 'Authentication failed.';
     }
@@ -1318,8 +1501,8 @@
       const password = document.getElementById('auth-password').value;
       const fullName = document.getElementById('auth-name').value.trim();
 
-      if (!isNitpyEmail(email)) {
-        return showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+      if (!isAllowedCollegeEmail(email)) {
+        return showAuthError('Access denied: Please login with your college mail ID.');
       }
 
       const btn = document.getElementById('auth-submit-btn');
@@ -1332,7 +1515,7 @@
         } else {
           if (!fullName) {
             btn.disabled = false;
-            btn.textContent = 'Create College Account';
+            btn.textContent = 'Create Account';
             return showAuthError('Please enter your Full Name.');
           }
           const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -1343,7 +1526,7 @@
         showAuthError(friendlyAuthError(err));
       } finally {
         btn.disabled = false;
-        btn.textContent = authMode === 'signin' ? 'Sign In with College ID' : 'Create College Account';
+        btn.textContent = authMode === 'signin' ? 'Login with College Mail ID' : 'Create Account';
       }
     });
 
@@ -1353,9 +1536,9 @@
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ hd: 'nitpy.ac.in', prompt: 'select_account' });
         const result = await signInWithPopup(auth, provider);
-        if (!isNitpyEmail(result.user?.email)) {
+        if (!isAllowedCollegeEmail(result.user?.email)) {
           await signOut(auth);
-          showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+          showAuthError('Access denied: Please login with your college mail ID.');
         }
       } catch (err) {
         showAuthError(friendlyAuthError(err));
@@ -1364,17 +1547,379 @@
 
     window.handleSignOut = async () => {
       stopGlobalConfigListeners();
+      if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
       await signOut(auth);
       showToast('Signed out safely.', 'info');
     };
 
     // =========================================================================
-    // 7. ADMIN COMMAND ACTIONS (ee26b1004@nitpy.ac.in ONLY)
+    // 7. ADMIN COMMAND: PROXY ATTENDANCE, EXTRA CLASSES, BROADCAST & HOLIDAYS
     // =========================================================================
     function showAdminRulesHint() {
       document.getElementById('admin-rules-hint').classList.remove('hidden');
     }
 
+    function populateAdminSubjectDropdowns() {
+      const html = state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} — ${escapeHtml(s.name)}</option>`).join('');
+      const adminSel = document.getElementById('admin-extra-subject');
+      const modalSel = document.getElementById('modal-extra-subject');
+      if (adminSel) adminSel.innerHTML = html;
+      if (modalSel) modalSel.innerHTML = html;
+
+      const adminDate = document.getElementById('admin-extra-date');
+      if (adminDate && !adminDate.value) adminDate.value = selectedDateKey;
+      const proxyDate = document.getElementById('admin-proxy-date');
+      if (proxyDate && !proxyDate.value) proxyDate.value = proxyDateKey;
+    }
+
+    // --- EXTRA / COMPENSATION CLASSES (ADMIN ONLY, PUBLISHED TO ALL) ---
+    window.openExtraClassModal = () => {
+      if (!isAdminUser) return;
+      populateAdminSubjectDropdowns();
+      document.getElementById('modal-extra-date').value = selectedDateKey;
+      document.getElementById('modal-extra-note').value = '';
+      document.getElementById('extra-class-modal').classList.remove('hidden');
+    };
+
+    async function saveNewExtraClass({ date, subjectId, startTime, endTime, note }) {
+      if (!isAdminUser) return false;
+      if (!date || !subjectId || !startTime || !endTime) {
+        showToast('Fill in date, subject, and timings.', 'warn');
+        return false;
+      }
+      const sub = state.subjects.find(s => s.id === subjectId);
+      const item = {
+        id: 'extra_' + Date.now(),
+        date,
+        subjectId,
+        subjectCode: sub ? sub.code : subjectId,
+        subjectName: sub ? sub.name : 'Extra Class',
+        startTime,
+        endTime,
+        note: (note || '').trim() || 'Compensation for cancelled class',
+        createdAt: Date.now()
+      };
+      const updated = [...adminExtraClasses, item].sort((a, b) =>
+        a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime)
+      );
+      try {
+        await setDoc(doc(db, 'config', 'extraClasses'), { list: updated, updatedAt: Date.now() });
+        showToast(`Published extra ${item.subjectCode} class to everyone!`, 'success');
+        return true;
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied. Update Firestore rules.', 'error');
+        return false;
+      }
+    }
+
+    document.getElementById('extra-class-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ok = await saveNewExtraClass({
+        date: document.getElementById('modal-extra-date').value,
+        subjectId: document.getElementById('modal-extra-subject').value,
+        startTime: document.getElementById('modal-extra-start').value,
+        endTime: document.getElementById('modal-extra-end').value,
+        note: document.getElementById('modal-extra-note').value
+      });
+      if (ok) window.closeModal('extra-class-modal');
+    });
+
+    window.publishExtraClassFromAdmin = async () => {
+      const ok = await saveNewExtraClass({
+        date: document.getElementById('admin-extra-date').value,
+        subjectId: document.getElementById('admin-extra-subject').value,
+        startTime: document.getElementById('admin-extra-start').value,
+        endTime: document.getElementById('admin-extra-end').value,
+        note: document.getElementById('admin-extra-note').value
+      });
+      if (ok) document.getElementById('admin-extra-note').value = '';
+    };
+
+    window.removeExtraClass = async (extraId) => {
+      if (!isAdminUser) return;
+      const updated = adminExtraClasses.filter(ec => ec.id !== extraId);
+      try {
+        await setDoc(doc(db, 'config', 'extraClasses'), { list: updated, updatedAt: Date.now() });
+        showToast('Extra class removed for everyone.', 'warn');
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied. Update Firestore rules.', 'error');
+      }
+    };
+
+    function renderAdminExtraClassesList() {
+      const el = document.getElementById('admin-extra-list');
+      if (!el) return;
+      if (adminExtraClasses.length === 0) {
+        el.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">No extra / compensation classes published yet.</p>`;
+        return;
+      }
+      el.innerHTML = adminExtraClasses.map(ec => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-violet-500/25">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-mono text-[10px] font-bold text-violet-300">${escapeHtml(ec.date)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-200">${escapeHtml(ec.subjectCode)}</span>
+              <span class="text-[10px] text-slate-400">${formatTime12h(ec.startTime)} – ${formatTime12h(ec.endTime)}</span>
+            </div>
+            <p class="text-xs font-semibold text-white truncate mt-0.5">${escapeHtml(ec.subjectName)}</p>
+            <p class="text-[10px] text-violet-300/80 truncate">${escapeHtml(ec.note)}</p>
+          </div>
+          <button onclick="window.removeExtraClass('${escapeHtml(ec.id)}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    // --- ADMIN PROXY ATTENDANCE (MARK FOR ANOTHER STUDENT) ---
+    function populateProxyStudentDropdown() {
+      const sel = document.getElementById('admin-proxy-student');
+      if (!sel) return;
+      const prev = proxyTargetUid;
+      sel.innerHTML = `<option value="">-- Select a squad member (${squadRoster.length}) --</option>` +
+        squadRoster.map(m => `<option value="${escapeHtml(m.uid)}">${escapeHtml(m.name || 'Student')} (${escapeHtml(m.rollNo || '')})</option>`).join('');
+      if (prev && squadRoster.some(m => m.uid === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    window.selectStudentForProxy = async (uid) => {
+      const sel = document.getElementById('admin-proxy-student');
+      if (sel) sel.value = uid;
+      await window.onProxyStudentChange(uid);
+      document.getElementById('admin-proxy-student')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.onProxyStudentChange = async (uid) => {
+      proxyTargetUid = uid;
+      proxyTargetMember = squadRoster.find(m => m.uid === uid) || null;
+      if (!uid) {
+        proxyTargetState = null;
+        renderProxyWorkspace();
+        return;
+      }
+      await loadProxyTargetState();
+    };
+
+    window.onProxyDateChange = (val) => {
+      if (!val) return;
+      proxyDateKey = val;
+      renderProxyWorkspace();
+    };
+
+    window.setProxyViewMode = (mode) => {
+      proxyViewMode = mode;
+      const dBtn = document.getElementById('proxy-mode-date');
+      const sBtn = document.getElementById('proxy-mode-subjects');
+      if (mode === 'date') {
+        dBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300 transition';
+        sBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 transition';
+      } else {
+        sBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300 transition';
+        dBtn.className = 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 transition';
+      }
+      renderProxyWorkspace();
+    };
+
+    window.refreshProxyData = async () => {
+      await loadAdminRoster();
+      if (proxyTargetUid) await loadProxyTargetState();
+      showToast('Roster & student data refreshed!', 'info');
+    };
+
+    async function loadProxyTargetState() {
+      if (!isAdminUser || !proxyTargetUid) return;
+      const ws = document.getElementById('admin-proxy-workspace');
+      ws.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Loading student's attendance...</p>`;
+      try {
+        const snap = await getDoc(getUserDocRef(proxyTargetUid));
+        proxyTargetState = snap.exists() ? normalizeState(snap.data()) : createDefaultData();
+        renderProxyWorkspace();
+      } catch (err) {
+        console.error('Proxy load error:', err);
+        showAdminRulesHint();
+        ws.innerHTML = `<p class="text-xs text-rose-300 text-center py-3">Permission denied. Update Firestore Rules to allow Admin read/write on users.</p>`;
+      }
+    }
+
+    async function persistProxyTargetState(successMsg) {
+      if (!isAdminUser || !proxyTargetUid || !proxyTargetState) return;
+      try {
+        await setDoc(getUserDocRef(proxyTargetUid), {
+          ...proxyTargetState,
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        if (proxyTargetUid === currentUser.uid) {
+          state = normalizeState(proxyTargetState);
+          renderAll();
+        }
+        renderProxyWorkspace();
+        showToast(successMsg, 'success');
+      } catch (err) {
+        console.error('Proxy save error:', err);
+        showAdminRulesHint();
+        showToast('Could not save. Check Firestore rules.', 'error');
+      }
+    }
+
+    window.adminMarkProxySlot = async (dateKey, slotId, subjectId, subjectCode, newStatus) => {
+      if (!proxyTargetState) return;
+      const sub = findSubjectInState(proxyTargetState, subjectId, subjectCode);
+      if (!sub) return showToast('Subject not found in student profile.', 'warn');
+
+      const logKey = `${dateKey}_${slotId}`;
+      const prevStatus = proxyTargetState.logs[logKey]?.status || null;
+
+      if (prevStatus === 'present') {
+        sub.attended = Math.max(0, sub.attended - 1);
+        sub.conducted = Math.max(0, sub.conducted - 1);
+      } else if (prevStatus === 'bunked') {
+        sub.conducted = Math.max(0, sub.conducted - 1);
+      }
+
+      let actionText = 'Cleared';
+      if (prevStatus === newStatus) {
+        delete proxyTargetState.logs[logKey];
+      } else {
+        if (newStatus === 'present') { sub.attended += 1; sub.conducted += 1; actionText = 'Present'; }
+        else if (newStatus === 'bunked') { sub.conducted += 1; actionText = 'Bunked'; }
+        else { actionText = 'No Class'; }
+        proxyTargetState.logs[logKey] = { status: newStatus, subjectId: sub.id, timestamp: Date.now(), markedByAdmin: true };
+      }
+
+      const targetName = proxyTargetMember?.name || proxyTargetMember?.rollNo || 'Student';
+      await persistProxyTargetState(`${targetName}: ${sub.code} marked ${actionText}`);
+    };
+
+    window.adminQuickMarkProxySubject = async (subjectId, action) => {
+      if (!proxyTargetState) return;
+      const sub = proxyTargetState.subjects.find(s => s.id === subjectId);
+      if (!sub) return;
+
+      if (action === 'present') {
+        sub.attended += 1;
+        sub.conducted += 1;
+      } else if (action === 'bunked') {
+        sub.conducted += 1;
+      } else if (action === 'undoPresent') {
+        if (sub.attended > 0 && sub.conducted > 0) {
+          sub.attended -= 1;
+          sub.conducted -= 1;
+        }
+      } else if (action === 'undoBunked') {
+        if (sub.conducted > sub.attended) {
+          sub.conducted -= 1;
+        }
+      }
+
+      const targetName = proxyTargetMember?.name || proxyTargetMember?.rollNo || 'Student';
+      await persistProxyTargetState(`Updated ${sub.code} (${sub.attended}/${sub.conducted}) for ${targetName}`);
+    };
+
+    function renderProxyWorkspace() {
+      const ws = document.getElementById('admin-proxy-workspace');
+      if (!ws) return;
+
+      if (!proxyTargetUid || !proxyTargetState) {
+        ws.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-3">Select a student above to put or edit their attendance.</p>`;
+        return;
+      }
+
+      const targetName = escapeHtml(proxyTargetMember?.name || 'Student');
+      const targetRoll = escapeHtml(proxyTargetMember?.rollNo || '');
+
+      const headerBar = `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-amber-200 truncate">Editing: ${targetName}</p>
+            <p class="font-mono text-[10px] text-amber-300/80">${targetRoll}</p>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">LIVE</span>
+        </div>
+      `;
+
+      if (proxyViewMode === 'subjects') {
+        ws.innerHTML = headerBar + `<div class="space-y-2 max-h-80 overflow-y-auto pr-1">` +
+          proxyTargetState.subjects.map(sub => {
+            const st = computeSubjectStats(sub.attended, sub.conducted);
+            return `
+              <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">${escapeHtml(sub.code)}</span>
+                    <span class="text-xs font-bold text-white ml-1.5">${sub.attended}/${sub.conducted}</span>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(sub.name)}</p>
+                  </div>
+                  <span class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${st.badgeClass}">${st.pctDisplay}</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button onclick="window.adminQuickMarkProxySubject('${escapeHtml(sub.id)}', 'present')"
+                    class="py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold active:scale-95">+ P</button>
+                  <button onclick="window.adminQuickMarkProxySubject('${escapeHtml(sub.id)}', 'bunked')"
+                    class="py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-bold active:scale-95">+ B</button>
+                  <button onclick="window.adminQuickMarkProxySubject('${escapeHtml(sub.id)}', 'undoPresent')"
+                    class="py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-semibold active:scale-95">-1 P</button>
+                  <button onclick="window.adminQuickMarkProxySubject('${escapeHtml(sub.id)}', 'undoBunked')"
+                    class="py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 text-[10px] font-semibold active:scale-95">-1 B</button>
+                </div>
+              </div>
+            `;
+          }).join('') + `</div>`;
+        return;
+      }
+
+      // Date mode
+      const slots = getCombinedSlotsForDate(proxyTargetState, proxyDateKey);
+      const dayInfo = getDayStatus(proxyDateKey);
+
+      if (slots.length === 0) {
+        const reason = dayInfo.isBeforeSem
+          ? 'Holiday break (before Jan 4, 2027)'
+          : (dayInfo.holidayName ? `Holiday: ${dayInfo.holidayName}` : (dayInfo.isWeekend ? 'Weekend' : 'No classes scheduled'));
+        ws.innerHTML = headerBar + `
+          <div class="p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-center space-y-1">
+            <p class="text-xs font-semibold text-slate-300">No classes on ${escapeHtml(proxyDateKey)}</p>
+            <p class="text-[11px] text-slate-500">${escapeHtml(reason)}. Pick another date or switch to <strong>Subjects</strong> tab.</p>
+          </div>
+        `;
+        return;
+      }
+
+      ws.innerHTML = headerBar + `<div class="space-y-2">` + slots.map(sl => {
+        const sub = findSubjectInState(proxyTargetState, sl.subjectId, sl.subjectCode);
+        if (!sub) return '';
+        const st = computeSubjectStats(sub.attended, sub.conducted);
+        const status = proxyTargetState.logs[`${proxyDateKey}_${sl.id}`]?.status || null;
+        return `
+          <div class="p-3 rounded-xl bg-slate-950/90 border ${sl.isExtra ? 'border-violet-500/35' : 'border-slate-800'} space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">${escapeHtml(sub.code)}</span>
+                  ${sl.isExtra ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-violet-500/25 text-violet-200">⚡ EXTRA</span>` : ''}
+                  <span class="text-[10px] text-slate-400">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
+                </div>
+                <p class="text-xs font-bold text-white truncate mt-1">${escapeHtml(sub.name)}</p>
+              </div>
+              <span class="shrink-0 text-[11px] font-extrabold px-2 py-0.5 rounded-lg border ${st.badgeClass}">${st.pctDisplay}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="window.adminMarkProxySlot('${escapeHtml(proxyDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'present')"
+                class="py-2 rounded-lg text-[11px] font-bold border transition active:scale-95 ${status === 'present' ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-900 text-slate-300 border-slate-800'}">✓ Present</button>
+              <button onclick="window.adminMarkProxySlot('${escapeHtml(proxyDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'bunked')"
+                class="py-2 rounded-lg text-[11px] font-bold border transition active:scale-95 ${status === 'bunked' ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-900 text-slate-300 border-slate-800'}">✕ Bunked</button>
+              <button onclick="window.adminMarkProxySlot('${escapeHtml(proxyDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'cancelled')"
+                class="py-2 rounded-lg text-[11px] font-bold border transition active:scale-95 ${status === 'cancelled' ? 'bg-slate-700 text-white border-slate-600' : 'bg-slate-900 text-slate-400 border-slate-800'}">No Class</button>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    // --- BROADCAST & SUDDEN HOLIDAYS ---
     window.publishBroadcast = async () => {
       if (!isAdminUser) return;
       const message = document.getElementById('admin-broadcast-input').value.trim();
@@ -1391,7 +1936,7 @@
       } catch (err) {
         console.error(err);
         showAdminRulesHint();
-        showToast('Permission denied. Update Firestore rules for config.', 'error');
+        showToast('Permission denied. Update Firestore rules.', 'error');
       }
     };
 
@@ -1442,7 +1987,7 @@
       } catch (err) {
         console.error(err);
         showAdminRulesHint();
-        showToast('Permission denied.', 'error');
+        showToast('Permission denied. Update Firestore rules.', 'error');
       }
     };
 
@@ -1456,10 +2001,10 @@
       el.innerHTML = adminHolidays.map(h => `
         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800">
           <div class="min-w-0">
-            <span class="font-mono text-[10px] font-bold text-emerald-300">${h.date}</span>
-            <p class="text-xs font-semibold text-white truncate">${h.name}</p>
+            <span class="font-mono text-[10px] font-bold text-emerald-300">${escapeHtml(h.date)}</span>
+            <p class="text-xs font-semibold text-white truncate">${escapeHtml(h.name)}</p>
           </div>
-          <button onclick="window.removeAdminHoliday('${h.date}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">Remove</button>
+          <button onclick="window.removeAdminHoliday('${escapeHtml(h.date)}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">Remove</button>
         </div>
       `).join('');
     }
@@ -1469,8 +2014,9 @@
       try {
         const snap = await getDocs(collection(db, 'members'));
         squadRoster = snap.docs
-          .map(d => d.data())
+          .map(d => ({ uid: d.id, ...d.data() }))
           .sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+        populateProxyStudentDropdown();
         window.renderAdminRoster();
       } catch (err) {
         console.error('Roster load error:', err);
@@ -1494,21 +2040,25 @@
       listEl.innerHTML = filtered.map(m => {
         const seen = m.lastSeen ? new Date(m.lastSeen).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—';
         return `
-          <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+          <button type="button" onclick="window.selectStudentForProxy('${escapeHtml(m.uid)}')"
+            class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 active:scale-[0.99] transition">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-white truncate">${m.name || 'Student'}</p>
-              <p class="font-mono text-[10px] text-sky-300">${m.rollNo || ''}</p>
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(m.name || 'Student')}</p>
+              <p class="font-mono text-[10px] text-sky-300">${escapeHtml(m.rollNo || '')}</p>
             </div>
-            <span class="shrink-0 text-[10px] text-slate-400">Active ${seen}</span>
-          </div>
+            <div class="text-right shrink-0">
+              <span class="block text-[10px] font-bold text-amber-300">Mark →</span>
+              <span class="block text-[9px] text-slate-500">Active ${seen}</span>
+            </div>
+          </button>
         `;
       }).join('');
     };
 
     // =========================================================================
-    // 8. FULL-SEMESTER BUNK BUDGET & STRICT 75% ENGINE
+    // 8. FULL-TERM BUNK BUDGET & STRICT 75% ENGINE
     // =========================================================================
-    function computeSemesterSlotsBySubject() {
+    function computeTermSlotsBySubject() {
       const counts = {};
       state.subjects.forEach(s => { counts[s.id] = 0; });
 
@@ -1535,6 +2085,15 @@
           counts[sl.subjectId] += weekdayCounts[sl.day];
         }
       });
+
+      // Include admin-published extra/compensation classes
+      adminExtraClasses.forEach(ec => {
+        const sub = findSubjectInState(state, ec.subjectId, ec.subjectCode);
+        if (sub && counts[sub.id] !== undefined) {
+          counts[sub.id] += 1;
+        }
+      });
+
       return counts;
     }
 
@@ -1690,10 +2249,10 @@
       renderTodayTab();
     };
     window.jumpToToday = () => { selectedDateKey = toDateKey(new Date()); renderTodayTab(); };
-    window.jumpToSemStart = () => { selectedDateKey = SEM_START; renderTodayTab(); showToast('Jumped to Day 1 (Jan 4, 2027)', 'info'); };
+    window.jumpToSemStart = () => { selectedDateKey = SEM_START; renderTodayTab(); showToast('Viewing Day 1 (Jan 4, 2027)', 'info'); };
 
-    window.markDateSlot = async (dateKey, slotId, subjectId, newStatus) => {
-      const sub = state.subjects.find(s => s.id === subjectId);
+    window.markDateSlot = async (dateKey, slotId, subjectId, subjectCode, newStatus) => {
+      const sub = findSubjectInState(state, subjectId, subjectCode);
       if (!sub) return;
       const logKey = `${dateKey}_${slotId}`;
       const prevStatus = state.logs[logKey]?.status || null;
@@ -1710,7 +2269,7 @@
       } else {
         if (newStatus === 'present') { sub.attended += 1; sub.conducted += 1; }
         else if (newStatus === 'bunked') { sub.conducted += 1; }
-        state.logs[logKey] = { status: newStatus, subjectId, timestamp: Date.now() };
+        state.logs[logKey] = { status: newStatus, subjectId: sub.id, timestamp: Date.now() };
       }
       renderAll();
       await persistState();
@@ -1722,7 +2281,7 @@
       if (state.subjects.length === 0) return showToast('Add a subject first!', 'warn');
       const modal = document.getElementById('slot-modal');
       const select = document.getElementById('slot-subject');
-      select.innerHTML = state.subjects.map(s => `<option value="${s.id}">${s.code} — ${s.name}</option>`).join('');
+      select.innerHTML = state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} — ${escapeHtml(s.name)}</option>`).join('');
 
       if (slotId) {
         const sl = state.timetable.find(i => i.id === slotId);
@@ -1777,7 +2336,7 @@
     };
 
     // =========================================================================
-    // 10. PROFILE, ALERTS, .ICS EXPORT & SETTINGS
+    // 10. PROFILE, ALERTS, .ICS EXPORT & SETTINGS (NO RESET)
     // =========================================================================
     window.toggleInlineNameEdit = () => {
       const box = document.getElementById('inline-name-editor');
@@ -1810,21 +2369,8 @@
       await persistState();
     };
 
-    window.openResetModal = () => document.getElementById('reset-modal').classList.remove('hidden');
-
-    window.confirmResetDefaults = async () => {
-      const keptName = state.customName;
-      state = createDefaultData();
-      state.customName = keptName;
-      undoStacks = {};
-      window.closeModal('reset-modal');
-      renderAll();
-      await persistState();
-      showToast('Restored NITPY Even Sem defaults!', 'success');
-    };
-
     window.requestNotifPermission = async () => {
-      if (!('Notification' in window)) return showToast('Use the .ics Calendar Export below!', 'warn');
+      if (!('Notification' in window)) return showToast('Use the .ics Export below!', 'warn');
       const perm = await Notification.requestPermission();
       updateSettingsUI();
       showToast(perm === 'granted' ? 'Notification permission granted!' : 'Permission denied. Use .ics export.', perm === 'granted' ? 'success' : 'warn');
@@ -1832,7 +2378,7 @@
 
     window.toggleBrowserAlerts = async () => {
       if (!state.settings.browserAlerts) {
-        if (!('Notification' in window)) return showToast('Use the .ics Calendar Export below!', 'warn');
+        if (!('Notification' in window)) return showToast('Use the .ics Export below!', 'warn');
         const perm = await Notification.requestPermission();
         if (perm !== 'granted') { updateSettingsUI(); return showToast('Permission denied.', 'error'); }
         state.settings.browserAlerts = true;
@@ -1859,20 +2405,20 @@
       if (!state.settings.browserAlerts || !('Notification' in window) || Notification.permission !== 'granted') return;
       const now = new Date();
       const dateKey = toDateKey(now);
-      if (getMergedHolidaysMap()[dateKey]) return;
-
       const nowMins = now.getHours() * 60 + now.getMinutes();
-      state.timetable.filter(sl => sl.day === now.getDay()).forEach(sl => {
+
+      const slotsToday = getCombinedSlotsForDate(state, dateKey);
+      slotsToday.forEach(sl => {
         const [h, m] = sl.startTime.split(':').map(Number);
         const diff = (h * 60 + m) - nowMins;
         const key = `${dateKey}_${sl.id}`;
         if (diff <= 10 && diff >= 9 && !notifiedKeys.has(key)) {
           notifiedKeys.add(key);
-          const sub = state.subjects.find(s => s.id === sl.subjectId);
+          const sub = findSubjectInState(state, sl.subjectId, sl.subjectCode);
           if (sub) {
             const st = computeSubjectStats(sub.attended, sub.conducted);
             new Notification(`BunkSquad: ${sub.code} in ${diff} mins`, {
-              body: `${sub.name} (${st.pctDisplay}) — ${st.statusText}`
+              body: `${sl.isExtra ? '[Extra Class] ' : ''}${sub.name} (${st.pctDisplay}) — ${st.statusText}`
             });
           }
         }
@@ -1887,8 +2433,8 @@
       const holidays = getMergedHolidaysMap();
 
       const lines = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BunkSquad//NITPY Even Sem 2026-27//EN',
-        'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:BunkSquad · Even Sem 2026-27'
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BunkSquad//Schedule 2027//EN',
+        'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:BunkSquad Schedule'
       ];
 
       const semStartDate = parseDateKey(SEM_START);
@@ -1907,7 +2453,7 @@
 
         lines.push(
           'BEGIN:VEVENT',
-          `UID:${sl.id}-nitpy2027@bunksquad.app`,
+          `UID:${sl.id}-2027@bunksquad.app`,
           `DTSTAMP:${dtStamp}`,
           `DTSTART:${ymd}T${pad(sh)}${pad(sm)}00`,
           `DTEND:${ymd}T${pad(eh)}${pad(em)}00`,
@@ -1922,18 +2468,38 @@
           'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT'
         );
       });
+
+      // Also include any published extra / compensation classes
+      adminExtraClasses.forEach(ec => {
+        const [sh, sm] = ec.startTime.split(':').map(Number);
+        const [eh, em] = ec.endTime.split(':').map(Number);
+        const ymd = ec.date.replace(/-/g, '');
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:${ec.id}@bunksquad.app`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART:${ymd}T${pad(sh)}${pad(sm)}00`,
+          `DTEND:${ymd}T${pad(eh)}${pad(em)}00`,
+          `SUMMARY:[EXTRA] ${ec.subjectCode} — ${ec.subjectName}`,
+          `DESCRIPTION:${ec.note || 'Compensation class'}`,
+          'BEGIN:VALARM', 'ACTION:DISPLAY',
+          `DESCRIPTION:Extra class ${ec.subjectCode} starts in 10 minutes!`,
+          'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT'
+        );
+      });
+
       lines.push('END:VCALENDAR');
 
       const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'bunksquad-even-sem-2027.ics';
+      a.download = 'bunksquad-schedule-2027.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Downloaded bunksquad-even-sem-2027.ics!', 'success');
+      showToast('Downloaded bunksquad-schedule-2027.ics!', 'success');
     };
 
     // =========================================================================
@@ -1957,6 +2523,9 @@
       document.getElementById('profile-roll').textContent = roll;
       document.getElementById('profile-email').textContent = email;
       document.getElementById('profile-admin-badge').classList.toggle('hidden', !isAdminUser);
+
+      const extraBtn = document.getElementById('btn-today-extra-class');
+      if (extraBtn) extraBtn.classList.toggle('hidden', !isAdminUser);
 
       const nav = document.getElementById('bottom-nav');
       const adminBtn = document.getElementById('nav-admin-btn');
@@ -1984,14 +2553,14 @@
       };
       const icon = globalBroadcast.type === 'holiday' ? '🎉' : (globalBroadcast.type === 'warning' ? '⚠️' : '📢');
       el.className = `rounded-2xl p-3.5 border backdrop-blur-md text-xs font-semibold flex items-start gap-2.5 ${styles[globalBroadcast.type] || styles.info}`;
-      el.innerHTML = `<span class="text-base leading-none">${icon}</span><div class="min-w-0"><p class="leading-relaxed">${globalBroadcast.message}</p><p class="text-[10px] opacity-70 mt-1">Squad Notice · Admin</p></div>`;
+      el.innerHTML = `<span class="text-base leading-none">${icon}</span><div class="min-w-0"><p class="leading-relaxed">${escapeHtml(globalBroadcast.message)}</p><p class="text-[10px] opacity-70 mt-1">Squad Notice · Admin</p></div>`;
       el.classList.remove('hidden');
     }
 
     function updateCountdown() {
       const now = new Date();
       const todayKey = toDateKey(now);
-      const holidays = getMergedHolidaysMap();
+      const dayInfo = getDayStatus(todayKey);
       const dot = document.getElementById('countdown-dot');
       const label = document.getElementById('countdown-label');
       const subjEl = document.getElementById('countdown-subject');
@@ -1999,35 +2568,8 @@
       const timerEl = document.getElementById('countdown-timer');
       const subEl = document.getElementById('countdown-sub');
 
-      const semStart = parseDateKey(SEM_START);
-      semStart.setHours(9, 55, 0, 0);
-      if (now < semStart) {
-        const diffMs = semStart - now;
-        const days = Math.floor(diffMs / 86400000);
-        const hrs = Math.floor((diffMs % 86400000) / 3600000);
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-sky-400';
-        label.textContent = '❄️ Semester Countdown';
-        subjEl.textContent = 'Classes begin Mon, Jan 4, 2027';
-        rangeEl.textContent = 'First slot: PH2002 at 9:55 AM';
-        timerEl.textContent = `${days}d ${hrs}h`;
-        subEl.textContent = 'until Day 1';
-        return;
-      }
-
-      if (holidays[todayKey]) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
-        label.textContent = 'Holiday';
-        subjEl.textContent = holidays[todayKey];
-        rangeEl.textContent = 'No regular classes today';
-        timerEl.textContent = 'OFF';
-        subEl.textContent = 'holiday';
-        return;
-      }
-
+      const todaySlots = getCombinedSlotsForDate(state, todayKey);
       const nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      const todaySlots = state.timetable.filter(sl => sl.day === now.getDay()).sort((a, b) => a.startTime.localeCompare(b.startTime));
       let upcoming = null, ongoing = null;
 
       for (const sl of todaySlots) {
@@ -2044,33 +2586,75 @@
       };
 
       if (ongoing) {
-        const sub = state.subjects.find(s => s.id === ongoing.sl.subjectId);
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-400';
-        label.textContent = 'In Progress';
-        subjEl.textContent = sub ? `${sub.code} — ${sub.name}` : 'Class';
+        const sub = findSubjectInState(state, ongoing.sl.subjectId, ongoing.sl.subjectCode);
+        dot.className = `w-2 h-2 rounded-full ${ongoing.sl.isExtra ? 'bg-violet-400' : 'bg-amber-400'} animate-pulse`;
+        label.className = `text-[11px] font-bold uppercase tracking-wider ${ongoing.sl.isExtra ? 'text-violet-300' : 'text-amber-400'}`;
+        label.textContent = ongoing.sl.isExtra ? '⚡ Extra Class Live' : 'In Progress';
+        subjEl.textContent = sub ? `${sub.code} — ${sub.name}` : (ongoing.sl.subjectName || 'Class');
         rangeEl.textContent = `${formatTime12h(ongoing.sl.startTime)} – ${formatTime12h(ongoing.sl.endTime)}`;
         timerEl.textContent = fmt(ongoing.rem);
         subEl.textContent = 'left';
-      } else if (upcoming) {
-        const sub = state.subjects.find(s => s.id === upcoming.sl.subjectId);
+        return;
+      }
+
+      if (upcoming) {
+        const sub = findSubjectInState(state, upcoming.sl.subjectId, upcoming.sl.subjectCode);
         const isSoon = upcoming.rem <= 600;
-        dot.className = `w-2 h-2 rounded-full ${isSoon ? 'bg-rose-400' : 'bg-emerald-400'} animate-pulse`;
-        label.className = `text-[11px] font-bold uppercase tracking-wider ${isSoon ? 'text-rose-400' : 'text-emerald-400'}`;
-        label.textContent = isSoon ? 'Starting Soon!' : 'Next Up Today';
-        subjEl.textContent = sub ? `${sub.code} — ${sub.name}` : 'Class';
+        dot.className = `w-2 h-2 rounded-full ${isSoon ? 'bg-rose-400' : (upcoming.sl.isExtra ? 'bg-violet-400' : 'bg-emerald-400')} animate-pulse`;
+        label.className = `text-[11px] font-bold uppercase tracking-wider ${isSoon ? 'text-rose-400' : (upcoming.sl.isExtra ? 'text-violet-300' : 'text-emerald-400')}`;
+        label.textContent = upcoming.sl.isExtra ? '⚡ Extra Class Next' : (isSoon ? 'Starting Soon!' : 'Next Up Today');
+        subjEl.textContent = sub ? `${sub.code} — ${sub.name}` : (upcoming.sl.subjectName || 'Class');
         rangeEl.textContent = `${formatTime12h(upcoming.sl.startTime)} – ${formatTime12h(upcoming.sl.endTime)}`;
         timerEl.textContent = fmt(upcoming.rem);
         subEl.textContent = 'until start';
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
-        label.textContent = todaySlots.length === 0 ? 'No Classes Today' : 'Done For Today';
-        subjEl.textContent = todaySlots.length === 0 ? 'Weekend / Free Day' : 'All classes completed';
-        rangeEl.textContent = DAY_NAMES[now.getDay()];
-        timerEl.textContent = '✓';
-        subEl.textContent = 'relax';
+        return;
       }
+
+      const semStart = parseDateKey(SEM_START);
+      semStart.setHours(9, 55, 0, 0);
+      if (now < semStart) {
+        const diffMs = semStart - now;
+        const days = Math.floor(diffMs / 86400000);
+        const hrs = Math.floor((diffMs % 86400000) / 3600000);
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider text-sky-300';
+        label.textContent = '❄️ Holiday Mode';
+        subjEl.textContent = 'Enjoy your holiday!';
+        rangeEl.textContent = 'Classes begin Mon, Jan 4, 2027';
+        timerEl.textContent = `${days}d ${hrs}h`;
+        subEl.textContent = 'left in break';
+        return;
+      }
+
+      if (dayInfo.holidayName) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
+        label.textContent = '🎉 Holiday';
+        subjEl.textContent = `Enjoy your holiday! (${dayInfo.holidayName})`;
+        rangeEl.textContent = 'No regular classes today';
+        timerEl.textContent = 'OFF';
+        subEl.textContent = 'relax';
+        return;
+      }
+
+      if (dayInfo.isAfterSem) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
+        label.textContent = '🌴 Vacation';
+        subjEl.textContent = 'Enjoy your vacation!';
+        rangeEl.textContent = 'All classes wrapped up';
+        timerEl.textContent = 'FREE';
+        subEl.textContent = 'chill';
+        return;
+      }
+
+      dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
+      label.textContent = todaySlots.length === 0 ? 'Free Day' : 'Done For Today';
+      subjEl.textContent = todaySlots.length === 0 ? 'Enjoy your day off!' : 'All classes completed';
+      rangeEl.textContent = DAY_NAMES[now.getDay()];
+      timerEl.textContent = '✓';
+      subEl.textContent = 'relax';
     }
 
     window.switchTab = (tabName) => {
@@ -2092,6 +2676,8 @@
         }
       });
       if (tabName === 'admin') {
+        populateAdminSubjectDropdowns();
+        renderAdminExtraClassesList();
         renderAdminHolidaysList();
         loadAdminRoster();
       }
@@ -2099,61 +2685,105 @@
     };
 
     function renderTodayTab() {
-      const d = parseDateKey(selectedDateKey);
-      const dow = d.getDay();
-      const holidays = getMergedHolidaysMap();
+      const dayInfo = getDayStatus(selectedDateKey);
       document.getElementById('today-date-picker').value = selectedDateKey;
       document.getElementById('btn-jump-day1').classList.toggle('hidden', selectedDateKey >= SEM_START);
 
       const bannerEl = document.getElementById('today-event-banner');
-      if (holidays[selectedDateKey]) {
+      if (dayInfo.holidayName) {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-xs font-semibold flex items-center gap-2';
-        bannerEl.innerHTML = `<span>🎉 Holiday:</span><strong class="text-emerald-300">${holidays[selectedDateKey]}</strong>`;
+        bannerEl.innerHTML = `<span>🎉 Holiday:</span><strong class="text-emerald-300">${escapeHtml(dayInfo.holidayName)}</strong>`;
         bannerEl.classList.remove('hidden');
       } else if (EXAM_AND_EVENT_DAYS[selectedDateKey]) {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-amber-500/10 border-amber-500/30 text-amber-200 text-xs font-semibold flex items-center gap-2';
-        bannerEl.innerHTML = `<span>📅 Event:</span><strong class="text-amber-300">${EXAM_AND_EVENT_DAYS[selectedDateKey]}</strong>`;
+        bannerEl.innerHTML = `<span>📅 Event:</span><strong class="text-amber-300">${escapeHtml(EXAM_AND_EVENT_DAYS[selectedDateKey])}</strong>`;
         bannerEl.classList.remove('hidden');
       } else {
         bannerEl.classList.add('hidden');
       }
 
-      document.getElementById('today-heading').textContent = `${DAY_NAMES[dow]}'s Classes`;
-      document.getElementById('today-date-sub').textContent = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      const daySlots = getCombinedSlotsForDate(state, selectedDateKey);
+      const isChillDay = !dayInfo.isRegularWorkingDay;
 
-      const daySlots = state.timetable.filter(sl => sl.day === dow).sort((a, b) => a.startTime.localeCompare(b.startTime));
+      document.getElementById('today-heading').textContent = isChillDay && daySlots.length === 0
+        ? 'Holiday Vibes ❄️'
+        : `${DAY_NAMES[dayInfo.dow]}'s Classes`;
+      document.getElementById('today-date-sub').textContent = dayInfo.d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
       document.getElementById('today-count-badge').textContent = `${daySlots.length} ${daySlots.length === 1 ? 'slot' : 'slots'}`;
 
       const listEl = document.getElementById('today-list');
+
+      // Cozy Holiday / Break / Weekend Screen when no regular or extra classes exist
       if (daySlots.length === 0) {
-        listEl.innerHTML = `<div class="frost-card rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-slate-300">No classes scheduled for ${DAY_NAMES[dow]}.</p></div>`;
+        let emoji = '❄️🌴';
+        let title = 'Enjoy your holiday!';
+        let desc = 'No classes scheduled today. Sit back, chill, and recharge!';
+        let extraAction = '';
+
+        if (dayInfo.isBeforeSem) {
+          emoji = '❄️🎄';
+          title = 'Enjoy your holiday!';
+          desc = 'Winter break is still on — zero classes today. Relax, have fun, and recharge before classes kick off on Jan 4, 2027.';
+          extraAction = `
+            <button onclick="window.jumpToSemStart()"
+              class="mt-4 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold active:scale-95 transition">
+              Peek at Jan 4 Schedule →
+            </button>
+          `;
+        } else if (dayInfo.holidayName) {
+          emoji = '🎉✨';
+          title = `Enjoy your holiday!`;
+          desc = `Happy ${escapeHtml(dayInfo.holidayName)}! No classes today — take the day off and enjoy yourself.`;
+        } else if (dayInfo.isAfterSem) {
+          emoji = '🌴😎';
+          title = 'Enjoy your vacation!';
+          desc = 'Regular classes have wrapped up. Put your feet up and enjoy the break!';
+        } else if (dayInfo.isWeekend) {
+          emoji = '😎☕';
+          title = 'Enjoy your weekend!';
+          desc = `No classes on ${DAY_NAMES[dayInfo.dow]}. Sleep in, hang out with the squad, and recharge.`;
+        }
+
+        listEl.innerHTML = `
+          <div class="frost-card rounded-3xl p-7 text-center bg-gradient-to-br from-slate-900/90 via-sky-950/35 to-indigo-950/35 border-sky-400/20">
+            <div class="text-4xl mb-3">${emoji}</div>
+            <h4 class="text-lg font-extrabold text-white tracking-tight">${title}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mt-1.5 max-w-xs mx-auto">${desc}</p>
+            ${extraAction}
+          </div>
+        `;
         return;
       }
 
       listEl.innerHTML = daySlots.map(sl => {
-        const sub = state.subjects.find(s => s.id === sl.subjectId);
+        const sub = findSubjectInState(state, sl.subjectId, sl.subjectCode);
         if (!sub) return '';
         const stats = computeSubjectStats(sub.attended, sub.conducted);
         const status = state.logs[`${selectedDateKey}_${sl.id}`]?.status || null;
         return `
-          <div class="frost-card rounded-2xl p-4 space-y-3">
+          <div class="frost-card rounded-2xl p-4 space-y-3 ${sl.isExtra ? 'border-violet-400/40 bg-violet-950/20' : ''}">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${escapeHtml(sub.code)}</span>
+                  ${sl.isExtra ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-violet-500/25 border border-violet-400/40 text-violet-200">⚡ EXTRA CLASS</span>` : ''}
                   <span class="text-xs font-medium text-slate-400">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
                 </div>
-                <h4 class="text-sm font-bold text-white truncate mt-1.5">${sub.name}</h4>
+                <h4 class="text-sm font-bold text-white truncate mt-1.5">${escapeHtml(sub.name)}</h4>
+                ${sl.isExtra && sl.note ? `<p class="text-[11px] font-medium text-violet-300 mt-0.5">📌 ${escapeHtml(sl.note)}</p>` : ''}
                 <p class="text-[11px] font-medium ${stats.textClass} mt-0.5">${stats.statusText}</p>
               </div>
-              <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl border ${stats.badgeClass}">${stats.pctDisplay}</span>
+              <div class="flex flex-col items-end gap-1.5 shrink-0">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl border ${stats.badgeClass}">${stats.pctDisplay}</span>
+                ${sl.isExtra && isAdminUser ? `<button onclick="window.removeExtraClass('${escapeHtml(sl.id)}')" class="text-[10px] font-bold text-rose-400 hover:text-rose-300">Remove</button>` : ''}
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-2 pt-0.5">
-              <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'present')"
+              <button onclick="window.markDateSlot('${escapeHtml(selectedDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'present')"
                 class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'present' ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-950/90 text-slate-300 border-slate-800'}">✓ Present</button>
-              <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'bunked')"
+              <button onclick="window.markDateSlot('${escapeHtml(selectedDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'bunked')"
                 class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'bunked' ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-950/90 text-slate-300 border-slate-800'}">✕ Bunked</button>
-              <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'cancelled')"
+              <button onclick="window.markDateSlot('${escapeHtml(selectedDateKey)}', '${escapeHtml(sl.id)}', '${escapeHtml(sub.id)}', '${escapeHtml(sub.code)}', 'cancelled')"
                 class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'cancelled' ? 'bg-slate-700 text-white border-slate-600' : 'bg-slate-950/90 text-slate-400 border-slate-800'}">No Class</button>
             </div>
           </div>
@@ -2162,7 +2792,7 @@
     }
 
     function renderSubjectsTab() {
-      const totalSlotsMap = computeSemesterSlotsBySubject();
+      const totalSlotsMap = computeTermSlotsBySubject();
       const dangerSubs = state.subjects.filter(s => computeSubjectStats(s.attended, s.conducted).tier === 'danger');
       const safeSubs = state.subjects.filter(s => computeSubjectStats(s.attended, s.conducted).tier !== 'danger');
 
@@ -2196,9 +2826,9 @@
         const stats = computeSubjectStats(sub.attended, sub.conducted);
         const offset = stats.tier === 'unstarted' ? circ : circ - (Math.min(100, stats.pct) / 100) * circ;
         const canUndo = undoStacks[sub.id]?.length > 0;
-        const totalSemT = totalSlotsMap[sub.id] || 0;
-        const maxSemBunks = Math.floor(0.25 * totalSemT);
-        const remSemBunks = maxSemBunks - Math.max(0, sub.conducted - sub.attended);
+        const totalTermT = totalSlotsMap[sub.id] || 0;
+        const maxBunks = Math.floor(0.25 * totalTermT);
+        const remBunks = maxBunks - Math.max(0, sub.conducted - sub.attended);
 
         return `
           <div class="frost-card rounded-2xl p-4 space-y-3">
@@ -2215,13 +2845,13 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${escapeHtml(sub.code)}</span>
                     <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-950 text-slate-400 border border-slate-800">${sub.credits ?? 3}C</span>
                   </div>
-                  <button onclick="window.openSubjectModal('${sub.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg hover:bg-slate-800">Edit</button>
+                  <button onclick="window.openSubjectModal('${escapeHtml(sub.id)}')" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg hover:bg-slate-800">Edit</button>
                 </div>
-                <h3 class="text-sm font-bold text-white truncate mt-1">${sub.name}</h3>
-                <p class="text-[11px] text-slate-400 truncate">${sub.faculty || 'Faculty TBA'}</p>
+                <h3 class="text-sm font-bold text-white truncate mt-1">${escapeHtml(sub.name)}</h3>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(sub.faculty || 'Faculty TBA')}</p>
                 <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
                   <span class="font-bold text-slate-200">${sub.attended}/${sub.conducted}</span>
                   <span>•</span>
@@ -2234,14 +2864,14 @@
               <span class="tabular-nums">${stats.pctDisplay}</span>
             </div>
             <div class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between text-[11px]">
-              <span class="text-slate-400">Sem Total: <strong class="text-slate-200">${totalSemT}</strong></span>
-              <span class="text-slate-400">Max Bunks: <strong class="text-sky-300">${maxSemBunks}</strong></span>
-              <span class="font-bold ${remSemBunks < 0 ? 'text-rose-400' : 'text-emerald-400'}">Left: ${remSemBunks}</span>
+              <span class="text-slate-400">Total: <strong class="text-slate-200">${totalTermT}</strong></span>
+              <span class="text-slate-400">Max Bunks: <strong class="text-sky-300">${maxBunks}</strong></span>
+              <span class="font-bold ${remBunks < 0 ? 'text-rose-400' : 'text-emerald-400'}">Left: ${remBunks}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="window.quickMarkSubject('${sub.id}', true)" class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs active:scale-95 transition">+ Present</button>
-              <button onclick="window.quickMarkSubject('${sub.id}', false)" class="flex-1 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-95 transition">+ Bunked</button>
-              <button onclick="window.undoSubject('${sub.id}')" ${canUndo ? '' : 'disabled'} class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold ${canUndo ? 'text-slate-200' : 'text-slate-600 opacity-50'}">Undo</button>
+              <button onclick="window.quickMarkSubject('${escapeHtml(sub.id)}', true)" class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs active:scale-95 transition">+ Present</button>
+              <button onclick="window.quickMarkSubject('${escapeHtml(sub.id)}', false)" class="flex-1 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-95 transition">+ Bunked</button>
+              <button onclick="window.undoSubject('${escapeHtml(sub.id)}')" ${canUndo ? '' : 'disabled'} class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold ${canUndo ? 'text-slate-200' : 'text-slate-600 opacity-50'}">Undo</button>
             </div>
           </div>
         `;
@@ -2269,23 +2899,23 @@
             <div class="frost-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${escapeHtml(sub.code)}</span>
                   <span class="text-xs font-semibold text-slate-300">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
                 </div>
-                <p class="text-sm font-bold text-white truncate mt-1">${sub.name}</p>
+                <p class="text-sm font-bold text-white truncate mt-1">${escapeHtml(sub.name)}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="window.openSlotModal('${sl.id}')" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-300">Edit</button>
-                <button onclick="window.deleteSlot('${sl.id}')" class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">✕</button>
+                <button onclick="window.openSlotModal('${escapeHtml(sl.id)}')" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-300">Edit</button>
+                <button onclick="window.deleteSlot('${escapeHtml(sl.id)}')" class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">✕</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // Academic Calendar Timeline (merged with admin sudden holidays)
+      // Holidays & Exam Dates Timeline (merged with admin sudden holidays)
       const combinedTimeline = [
-        ...BASE_CALENDAR_TIMELINE,
+        ...BASE_DATES_TIMELINE,
         ...adminHolidays.map(h => ({ start: h.date, end: h.date, title: `${h.name} (Admin)`, type: 'holiday' }))
       ].sort((a, b) => a.start.localeCompare(b.start));
 
@@ -2298,7 +2928,7 @@
       };
       const fmtDate = (str) => parseDateKey(str).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-      document.getElementById('calendar-timeline').innerHTML = combinedTimeline.map(ev => {
+      document.getElementById('dates-timeline').innerHTML = combinedTimeline.map(ev => {
         const sDate = parseDateKey(ev.start), eDate = parseDateKey(ev.end);
         const diffDays = Math.ceil((sDate - today) / 86400000);
         const isPast = eDate < today;
@@ -2311,7 +2941,7 @@
                 <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${typeStyles[ev.type]}">${ev.type}</span>
                 <span class="text-[11px] font-semibold text-slate-400">${dateLabel}</span>
               </div>
-              <p class="text-xs font-bold text-white mt-1 truncate">${ev.title}</p>
+              <p class="text-xs font-bold text-white mt-1 truncate">${escapeHtml(ev.title)}</p>
             </div>
             <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">${badge}</span>
           </div>
@@ -2348,19 +2978,19 @@
     }
 
     // =========================================================================
-    // 12. BOOTSTRAP & STRICT @nitpy.ac.in AUTH GUARD
+    // 12. BOOTSTRAP & AUTH GUARD
     // =========================================================================
     onAuthStateChanged(auth, async (user) => {
       document.getElementById('loading-screen').classList.add('hidden');
 
       if (user) {
-        if (!isNitpyEmail(user.email)) {
+        if (!isAllowedCollegeEmail(user.email)) {
           await signOut(auth);
           currentUser = null;
           isAdminUser = false;
           document.getElementById('app-shell').classList.add('hidden');
           document.getElementById('auth-screen').classList.remove('hidden');
-          showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+          showAuthError('Access denied: Please login with your college mail ID.');
           return;
         }
 
@@ -2370,11 +3000,12 @@
         document.getElementById('auth-screen').classList.add('hidden');
         document.getElementById('app-shell').classList.remove('hidden');
 
-        await loadCloudState(user.uid);
+        await initUserRealtimeSync(user.uid);
         await registerMemberDirectory();
         startGlobalConfigListeners();
       } else {
         stopGlobalConfigListeners();
+        if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
         currentUser = null;
         isAdminUser = false;
         document.getElementById('app-shell').classList.add('hidden');
