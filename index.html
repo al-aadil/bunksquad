@@ -4,18 +4,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090b" />
-  <title>BunkSquad · Even Sem 2026–27</title>
+  <meta name="theme-color" content="#060b14" />
+  <title>BunkSquad ❄️ Even Sem 2026–27</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
         }
       }
     };
@@ -23,18 +26,27 @@
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #09090b;
-      color: #f4f4f5;
+      background-color: #060b14;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(99, 102, 241, 0.11), transparent 42%);
+      color: #f1f5f9;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
     .tab-fade { animation: fadeIn 0.18s ease-out; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .frost-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(56, 189, 248, 0.10), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(14px);
     }
     .progress-ring-circle {
       transition: stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.3s ease;
@@ -48,126 +60,155 @@
     .safe-bottom {
       padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
   </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased selection:bg-indigo-500/30">
+<body class="min-h-screen antialiased selection:bg-sky-500/30">
+
+  <!-- Interactive Winter Snowfall Canvas -->
+  <canvas id="snow-canvas"></canvas>
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Loading Splash -->
-  <div id="loading-screen" class="fixed inset-0 z-40 bg-zinc-950 flex flex-col items-center justify-center gap-4">
-    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 animate-pulse">
+  <div id="loading-screen" class="fixed inset-0 z-50 bg-[#060b14] flex flex-col items-center justify-center gap-4">
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-sky-500/25 animate-pulse">
       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
     </div>
     <div class="text-center">
-      <h1 class="text-xl font-extrabold tracking-tight text-white">BunkSquad</h1>
-      <p class="text-xs text-zinc-400 mt-1">Even Sem 2026–27 · Connecting...</p>
+      <h1 class="text-xl font-extrabold tracking-tight text-white">BunkSquad ❄️</h1>
+      <p class="text-xs text-slate-400 mt-1">NITPY Even Sem 2026–27 · Connecting...</p>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- AUTHENTICATION SCREEN                                                 -->
+  <!-- AUTHENTICATION SCREEN (@nitpy.ac.in ONLY)                             -->
   <!-- ===================================================================== -->
-  <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center px-5 py-10 max-w-md mx-auto">
-    <div class="text-center mb-7">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-indigo-500/25 mb-4">
+  <div id="auth-screen" class="hidden relative z-10 min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-sky-500/25 mb-3.5">
         <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/25 text-[11px] font-bold text-sky-300 mb-2">
+        <span>❄️ Even Sem 2026–27</span>
+      </div>
       <h1 class="text-3xl font-extrabold tracking-tight text-white">BunkSquad</h1>
-      <p class="text-xs font-bold uppercase tracking-widest text-indigo-400 mt-1">Even Sem 2026–27</p>
-      <p class="text-sm text-zinc-400 mt-2">Strict 75% per-subject tracker. Private to your account.</p>
+      <p class="text-xs text-slate-400 mt-1.5">Strict 75% per-subject tracker · Exclusively for <span class="text-sky-300 font-semibold">@nitpy.ac.in</span></p>
     </div>
 
-    <div class="bg-zinc-900/80 backdrop-blur-xl border border-zinc-800 rounded-3xl p-6 shadow-2xl">
+    <div class="frost-card rounded-3xl p-6 shadow-2xl">
       <!-- Sign In / Create Account Toggle -->
-      <div class="grid grid-cols-2 bg-zinc-950/90 p-1 rounded-2xl mb-5 border border-zinc-800">
-        <button id="auth-tab-signin" onclick="window.setAuthMode('signin')" class="py-2.5 text-sm font-semibold rounded-xl bg-zinc-800 text-white shadow transition">
+      <div class="grid grid-cols-2 bg-slate-950/90 p-1 rounded-2xl mb-5 border border-slate-800">
+        <button id="auth-tab-signin" onclick="window.setAuthMode('signin')" class="py-2.5 text-sm font-semibold rounded-xl bg-slate-800 text-white shadow transition">
           Sign In
         </button>
-        <button id="auth-tab-signup" onclick="window.setAuthMode('signup')" class="py-2.5 text-sm font-semibold rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+        <button id="auth-tab-signup" onclick="window.setAuthMode('signup')" class="py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-slate-200 transition">
           Create Account
         </button>
       </div>
 
-      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium leading-relaxed"></div>
+      <!-- Access Denied / Auth Error Banner -->
+      <div id="auth-error" class="hidden mb-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold leading-relaxed"></div>
 
-      <form id="auth-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Email</label>
-          <input id="auth-email" type="email" required placeholder="you@example.com"
-            class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition" />
+      <form id="auth-form" class="space-y-3.5">
+        <div id="auth-name-wrap" class="hidden">
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Full Name</label>
+          <input id="auth-name" type="text" placeholder="Your Full Name"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Password</label>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">College Email ID</label>
+          <input id="auth-email" type="email" required placeholder="ee26b1004@nitpy.ac.in"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Password</label>
           <input id="auth-password" type="password" required minlength="6" placeholder="Min. 6 characters"
-            class="w-full px-4 py-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition" />
+            class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition" />
         </div>
         <button id="auth-submit-btn" type="submit"
-          class="w-full py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition">
-          Sign In
+          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+          Sign In with College ID
         </button>
       </form>
 
       <div class="relative my-5">
-        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-zinc-800"></div></div>
-        <div class="relative flex justify-center text-xs"><span class="px-3 bg-zinc-900 text-zinc-500 font-medium">OR</span></div>
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-800"></div></div>
+        <div class="relative flex justify-center text-xs"><span class="px-3 bg-slate-900/90 text-slate-500 font-medium">OR</span></div>
       </div>
 
-      <div class="space-y-3">
-        <button id="btn-google-signin" type="button"
-          class="w-full py-3.5 px-4 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-white font-semibold text-sm flex items-center justify-center gap-3 active:scale-[0.98] transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          Continue with Google
-        </button>
-
-        <button style="display:none;" id="btn-guest-signin" type="button"
-          class="w-full py-3 px-4 rounded-xl bg-zinc-950/60 hover:bg-zinc-800/80 border border-zinc-800/80 text-zinc-300 font-semibold text-xs flex items-center justify-center gap-2 active:scale-[0.98] transition">
-          <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-          </svg>
-          Try Offline Guest Mode (Local Storage)
-        </button>
-      </div>
+      <button id="btn-google-signin" type="button"
+        class="w-full py-3.5 px-4 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-3 active:scale-[0.98] transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        Continue with NITPY Google
+      </button>
     </div>
 
-    <p class="text-center text-xs text-zinc-500 mt-6 px-4 leading-relaxed">
-      Every account's attendance, timetable edits, and alerts are strictly private under your own login.
+    <p class="text-center text-[11px] text-slate-500 mt-5 px-4 leading-relaxed">
+      Only verified <span class="text-slate-300 font-semibold">@nitpy.ac.in</span> accounts are permitted. Your attendance data stays 100% private.
     </p>
   </div>
 
   <!-- ===================================================================== -->
   <!-- MAIN APP SHELL                                                        -->
   <!-- ===================================================================== -->
-  <div id="app-shell" class="hidden max-w-md mx-auto min-h-screen flex flex-col pb-24">
+  <div id="app-shell" class="hidden relative z-10 max-w-md mx-auto min-h-screen flex flex-col pb-24">
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-30 bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
-          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+    <header class="sticky top-0 z-30 bg-[#060b14]/85 backdrop-blur-xl border-b border-sky-500/15 px-4 py-3 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-md shadow-sky-500/20 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold tracking-tight text-white truncate">BunkSquad</h1>
+            <p class="text-[10px] font-semibold text-sky-300/90 truncate">❄️ Even Sem 2026–27</p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-sm font-extrabold tracking-tight text-white truncate">BunkSquad</h1>
-          <p class="text-[11px] font-medium text-zinc-400 truncate">Even Sem 2026–27</p>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Snowfall Toggle -->
+          <button id="btn-snow-toggle" onclick="window.toggleSnowfall()" title="Toggle Winter Snowfall"
+            class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-200 text-sm flex items-center justify-center active:scale-95 transition">
+            ❄️
+          </button>
+          <!-- Live Sync Pill -->
+          <div class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+            <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="sync-status-text">Synced</span>
+          </div>
         </div>
       </div>
 
-      <!-- Live Sync Status Pill -->
-      <div id="sync-status-pill" class="shrink-0 px-2.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-1.5 text-[11px] font-semibold text-zinc-300">
-        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="sync-status-text">Cloud Synced</span>
+      <!-- Student Identity Bar (Name + Roll No + Admin Badge) -->
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/75 border border-sky-500/15">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="header-student-name" class="text-xs font-bold text-white truncate">Student</span>
+          <span id="header-roll-badge" class="shrink-0 font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-300">ROLLNO</span>
+        </div>
+        <span id="header-admin-badge" class="hidden shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 shadow shadow-amber-500/20">
+          👑 ADMIN
+        </span>
       </div>
     </header>
 
@@ -179,8 +220,11 @@
       <!-- ================================================================ -->
       <section id="tab-today" class="tab-fade space-y-4">
 
+        <!-- Live Admin Squad Broadcast Banner -->
+        <div id="live-broadcast-banner" class="hidden rounded-2xl p-3.5 border backdrop-blur-md"></div>
+
         <!-- Live Countdown Banner -->
-        <div class="rounded-2xl p-4 bg-gradient-to-br from-zinc-900 via-zinc-900 to-indigo-950/70 border border-zinc-800 shadow-lg">
+        <div class="frost-card rounded-2xl p-4 bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-sky-950/50">
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
@@ -188,35 +232,35 @@
                 <span id="countdown-label" class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Next Class</span>
               </div>
               <h2 id="countdown-subject" class="text-sm font-bold text-white truncate mt-1">Checking schedule...</h2>
-              <p id="countdown-time-range" class="text-xs text-zinc-400 mt-0.5">--:--</p>
+              <p id="countdown-time-range" class="text-xs text-slate-400 mt-0.5">--:--</p>
             </div>
             <div class="text-right shrink-0">
               <div id="countdown-timer" class="text-xl font-extrabold tabular-nums text-white tracking-tight">--:--</div>
-              <div id="countdown-sub" class="text-[10px] font-medium text-zinc-400">remaining</div>
+              <div id="countdown-sub" class="text-[10px] font-medium text-slate-400">remaining</div>
             </div>
           </div>
         </div>
 
         <!-- Date Picker + Jump to Day 1 -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3 flex flex-col gap-2.5">
+        <div class="frost-card rounded-2xl p-3 flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
-              <button onclick="window.shiftSelectedDate(-1)" aria-label="Previous Day" class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300 hover:text-white active:scale-95 transition">
+              <button onclick="window.shiftSelectedDate(-1)" aria-label="Previous Day" class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
               </button>
               <input id="today-date-picker" type="date" onchange="window.onDatePickerChange(this.value)"
-                class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-500" />
-              <button onclick="window.shiftSelectedDate(1)" aria-label="Next Day" class="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300 hover:text-white active:scale-95 transition">
+                class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-sky-400" />
+              <button onclick="window.shiftSelectedDate(1)" aria-label="Next Day" class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-slate-300 hover:text-white active:scale-95 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
               </button>
             </div>
-            <button onclick="window.jumpToToday()" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-200 active:scale-95 transition">
+            <button onclick="window.jumpToToday()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 active:scale-95 transition">
               Today
             </button>
           </div>
 
           <button id="btn-jump-day1" onclick="window.jumpToSemStart()"
-            class="hidden w-full py-2.5 px-3 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
+            class="hidden w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition">
             <span>Jump to Day 1 (Jan 4, 2027)</span>
           </button>
         </div>
@@ -228,9 +272,9 @@
         <div class="flex items-center justify-between pt-0.5">
           <div>
             <h3 id="today-heading" class="text-base font-bold text-white">Classes</h3>
-            <p id="today-date-sub" class="text-xs text-zinc-400"></p>
+            <p id="today-date-sub" class="text-xs text-slate-400"></p>
           </div>
-          <span id="today-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300">0 slots</span>
+          <span id="today-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">0 slots</span>
         </div>
 
         <!-- Today's Class Cards -->
@@ -244,10 +288,10 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-lg font-bold text-white">Subjects (Strict 75%)</h2>
-            <p class="text-xs text-zinc-400">Independent tracking per subject</p>
+            <p class="text-xs text-slate-400">Independent tracking per subject</p>
           </div>
           <button onclick="window.openSubjectModal()"
-            class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-500/20 active:scale-95 transition">
+            class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-sky-500/20 active:scale-95 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
@@ -255,14 +299,14 @@
           </button>
         </div>
 
-        <!-- Status Summary Banner (Never overall %) -->
+        <!-- Status Summary Banner -->
         <div id="subjects-alert-banner" class="rounded-2xl p-3.5 border flex items-center justify-between"></div>
 
         <!-- Filter Pills -->
-        <div class="grid grid-cols-3 gap-1.5 bg-zinc-900 p-1.5 rounded-2xl border border-zinc-800">
-          <button onclick="window.setSubjectFilter('all')" id="filter-all" class="py-2 rounded-xl text-xs font-bold bg-zinc-800 text-white transition">All</button>
-          <button onclick="window.setSubjectFilter('danger')" id="filter-danger" class="py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-zinc-200 transition">At Risk</button>
-          <button onclick="window.setSubjectFilter('safe')" id="filter-safe" class="py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-zinc-200 transition">Safe</button>
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
+          <button onclick="window.setSubjectFilter('all')" id="filter-all" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-white transition">All</button>
+          <button onclick="window.setSubjectFilter('danger')" id="filter-danger" class="py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition">At Risk</button>
+          <button onclick="window.setSubjectFilter('safe')" id="filter-safe" class="py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition">Safe</button>
         </div>
 
         <!-- Subject Cards List -->
@@ -276,88 +320,125 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-lg font-bold text-white">Weekly Timetable</h2>
-            <p class="text-xs text-zinc-400">Mon–Sat · Customize your batch</p>
+            <p class="text-xs text-slate-400">Mon–Fri · NITPY First Year</p>
           </div>
           <button onclick="window.openSlotModal()"
-            class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-indigo-500/20 active:scale-95 transition">
+            class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-sky-500/20 active:scale-95 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
-            Add Class Slot
+            Add Slot
           </button>
         </div>
 
-        <div class="rounded-2xl p-3 bg-indigo-500/10 border border-indigo-500/25 text-[11px] text-indigo-200 leading-relaxed">
-          <strong class="text-indigo-300">Lab Batch Tip:</strong> If your batch only has <strong>PH2002 (Physics Lab)</strong> on Monday <em>or</em> Thursday, delete the extra slot below. Your attendance counts stay untouched.
+        <div class="rounded-2xl p-3 bg-sky-500/10 border border-sky-400/25 text-[11px] text-sky-200 leading-relaxed">
+          <strong class="text-sky-300">Lab Batch Tip:</strong> If your batch only has <strong>PH2002 (Physics Lab)</strong> on Mon <em>or</em> Thu, remove the extra slot below. Your attendance counts stay untouched.
         </div>
 
-        <!-- Mon–Sat Day Tabs -->
-        <div id="day-pills" class="grid grid-cols-6 gap-1 bg-zinc-900 p-1.5 rounded-2xl border border-zinc-800"></div>
+        <!-- Mon–Fri Day Tabs -->
+        <div id="day-pills" class="grid grid-cols-5 gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800"></div>
 
         <!-- Slots List -->
         <div id="timetable-list" class="space-y-2.5"></div>
 
         <!-- Collapsible Academic Calendar Overview -->
         <div class="pt-2">
-          <details class="group bg-zinc-900/90 border border-zinc-800 rounded-2xl overflow-hidden">
+          <details class="group frost-card rounded-2xl overflow-hidden">
             <summary class="p-4 flex items-center justify-between cursor-pointer list-none select-none">
               <div>
                 <h3 class="text-sm font-bold text-white">Academic Calendar (Jan–May 2027)</h3>
-                <p class="text-[11px] text-zinc-400 mt-0.5">6 Holidays · CA-1, CA-2, FA-Lab &amp; FA-Theory</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Official Holidays, Admin Holidays &amp; Exam Dates</p>
               </div>
-              <svg class="w-5 h-5 text-zinc-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
             </summary>
-            <div id="calendar-timeline" class="px-4 pb-4 space-y-2 border-t border-zinc-800/80 pt-3"></div>
+            <div id="calendar-timeline" class="px-4 pb-4 space-y-2 border-t border-slate-800/80 pt-3"></div>
           </details>
         </div>
       </section>
 
       <!-- ================================================================ -->
-      <!-- TAB 4: ALERTS & SETTINGS                                         -->
+      <!-- TAB 4: ALERTS & PROFILE                                          -->
       <!-- ================================================================ -->
       <section id="tab-settings" class="hidden tab-fade space-y-4">
         <div>
-          <h2 class="text-lg font-bold text-white">Alerts &amp; Settings</h2>
-          <p class="text-xs text-zinc-400">10-min reminders, calendar export &amp; account</p>
+          <h2 class="text-lg font-bold text-white">Alerts &amp; Profile</h2>
+          <p class="text-xs text-slate-400">Student ID, 10-min reminders &amp; calendar export</p>
+        </div>
+
+        <!-- Student Profile Card -->
+        <div class="frost-card rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 id="profile-name" class="text-base font-extrabold text-white truncate">Student</h3>
+                <span id="profile-roll" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-300">ROLLNO</span>
+                <span id="profile-admin-badge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300">👑 ADMIN</span>
+              </div>
+              <p id="profile-email" class="text-xs text-slate-400 truncate mt-1">student@nitpy.ac.in</p>
+            </div>
+            <button onclick="window.toggleInlineNameEdit()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] font-semibold text-slate-300 active:scale-95 transition">
+              Edit Name
+            </button>
+          </div>
+
+          <!-- Inline Name Editor -->
+          <div id="inline-name-editor" class="hidden flex items-center gap-2 pt-1">
+            <input id="edit-name-input" type="text" placeholder="Enter your display name"
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            <button onclick="window.saveCustomName()" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs active:scale-95 transition">
+              Save
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="window.forceSyncNow()"
+              class="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 font-bold text-xs active:scale-95 transition">
+              Force Cloud Sync
+            </button>
+            <button onclick="window.handleSignOut()"
+              class="py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-95 transition">
+              Sign Out
+            </button>
+          </div>
         </div>
 
         <!-- 10-Min Prior Web Notifications -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+        <div class="frost-card rounded-2xl p-4 space-y-3.5">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                 </svg>
               </div>
               <div>
                 <h3 class="text-sm font-bold text-white">10-Min Prior Web Alerts</h3>
-                <p class="text-xs text-zinc-400 mt-0.5">Checks every 20s while open &amp; alerts 10 mins before class.</p>
-                <p id="notif-perm-status" class="text-[11px] font-medium text-zinc-500 mt-1">Checking permission...</p>
+                <p class="text-xs text-slate-400 mt-0.5">Checks every 20s while open &amp; alerts 10 mins before class.</p>
+                <p id="notif-perm-status" class="text-[11px] font-medium text-slate-500 mt-1">Checking permission...</p>
               </div>
             </div>
             <button id="btn-toggle-alerts" onclick="window.toggleBrowserAlerts()"
-              class="w-12 h-7 rounded-full bg-zinc-800 p-1 transition-colors shrink-0 flex items-center">
-              <span id="toggle-alerts-knob" class="w-5 h-5 rounded-full bg-zinc-400 transition-transform"></span>
+              class="w-12 h-7 rounded-full bg-slate-800 p-1 transition-colors shrink-0 flex items-center">
+              <span id="toggle-alerts-knob" class="w-5 h-5 rounded-full bg-slate-400 transition-transform"></span>
             </button>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <button onclick="window.requestNotifPermission()"
-              class="py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 active:scale-[0.98] transition">
+              class="py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-200 active:scale-[0.98] transition">
               Allow Permission
             </button>
             <button onclick="window.sendTestNotification()"
-              class="py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-xs font-semibold text-indigo-300 active:scale-[0.98] transition">
-              Send Test Alert Now
+              class="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-xs font-semibold text-sky-300 active:scale-[0.98] transition">
+              Test Alert Now
             </button>
           </div>
         </div>
 
         <!-- 1-Tap Offline-Proof .ics Calendar Export -->
-        <div class="bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-indigo-950/40 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+        <div class="bg-gradient-to-br from-emerald-950/60 via-slate-900/90 to-sky-950/50 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-start gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -367,16 +448,16 @@
             <div>
               <div class="flex items-center gap-2">
                 <h3 class="text-sm font-bold text-white">Offline-Proof Phone Alerts</h3>
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">RECOMMENDED</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">BEST</span>
               </div>
-              <p class="text-xs text-zinc-300 mt-1 leading-relaxed">
-                Downloads <code class="text-emerald-300">bunksquad-even-sem-2027.ics</code> (Jan 4 – Apr 30, 2027), skipping all 6 official holidays and ringing <strong>10 mins before every class</strong> even offline or locked.
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Downloads <code class="text-emerald-300">bunksquad-even-sem-2027.ics</code> (Jan 4 – Apr 30, 2027), skipping all official &amp; admin holidays with <strong>10-min prior alarms</strong> even when locked.
               </p>
             </div>
           </div>
 
           <button onclick="window.exportICS()"
-            class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition">
+            class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
@@ -384,41 +465,23 @@
           </button>
         </div>
 
-        <!-- Semester Budget Toggle & Backup/Restore -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-4">
+        <!-- Semester Budget Toggle & Reset -->
+        <div class="frost-card rounded-2xl p-4 space-y-4">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h3 class="text-xs font-bold text-white">Exclude Exam &amp; Event Days from Semester Total</h3>
-              <p class="text-[11px] text-zinc-400 mt-0.5">Excludes CA-1, CA-2, FA-Lab, Sports Day &amp; GYANITH'27 from bunk budget.</p>
+              <h3 class="text-xs font-bold text-white">Exclude Exam &amp; Event Days</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Excludes CA-1, CA-2, FA-Lab, Sports Day &amp; GYANITH'27 from semester bunk budget.</p>
             </div>
             <button id="btn-toggle-exclude" onclick="window.toggleExcludeExamDays()"
-              class="w-12 h-7 rounded-full bg-indigo-500 p-1 transition-colors shrink-0 flex items-center">
-              <span id="toggle-exclude-knob" class="w-5 h-5 rounded-full bg-white translate-x-5 transition-transform"></span>
+              class="w-12 h-7 rounded-full bg-sky-500 p-1 transition-colors shrink-0 flex items-center">
+              <span id="toggle-exclude-knob" class="w-5 h-5 rounded-full bg-slate-950 translate-x-5 transition-transform"></span>
             </button>
           </div>
 
-          <div class="border-t border-zinc-800 pt-3.5 space-y-2.5">
+          <div class="border-t border-slate-800 pt-3.5 flex items-center justify-between gap-3">
             <div>
-              <h3 class="text-xs font-bold text-white">1-Tap JSON Backup &amp; Restore</h3>
-              <p class="text-[11px] text-zinc-400 mt-0.5">Save or restore your subjects, timetable, and logs anytime.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="window.exportJSON()"
-                class="py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 active:scale-95 transition">
-                Export JSON
-              </button>
-              <button onclick="document.getElementById('import-json-input').click()"
-                class="py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 active:scale-95 transition">
-                Import JSON
-              </button>
-              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" onchange="window.importJSON(event)" />
-            </div>
-          </div>
-
-          <div class="border-t border-zinc-800 pt-3.5 flex items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xs font-bold text-white">Reset to Even Sem Defaults</h3>
-              <p class="text-[11px] text-zinc-400 mt-0.5">Restores all 9 subjects (0/0) &amp; Mon–Fri timetable.</p>
+              <h3 class="text-xs font-bold text-white">Reset to NITPY Defaults</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">Restores all 9 subjects (0/0) &amp; Mon–Fri timetable.</p>
             </div>
             <button onclick="window.openResetModal()"
               class="shrink-0 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold active:scale-95 transition">
@@ -426,69 +489,131 @@
             </button>
           </div>
         </div>
+      </section>
 
-        <!-- Account Section -->
-        <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Signed-In Account</p>
-              <h3 id="profile-email" class="text-sm font-bold text-white truncate mt-0.5">Offline Guest</h3>
-              <p id="profile-mode" class="text-[11px] text-zinc-400 mt-0.5">Local Storage Mode</p>
+      <!-- ================================================================ -->
+      <!-- TAB 5: EXCLUSIVE ADMIN PANEL (ee26b1004@nitpy.ac.in ONLY)        -->
+      <!-- ================================================================ -->
+      <section id="tab-admin" class="hidden tab-fade space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-bold text-white">Admin Command</h2>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300">👑 EE26B1004</span>
             </div>
-            <button id="btn-force-sync" onclick="window.forceSyncNow()"
-              class="shrink-0 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold active:scale-95 transition">
-              Force Sync
+            <p class="text-xs text-slate-400">Live squad broadcast, sudden holidays &amp; roster</p>
+          </div>
+        </div>
+
+        <!-- Permission Helper Banner (shown only if Firestore rules not yet updated) -->
+        <div id="admin-rules-hint" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs space-y-2">
+          <p class="font-bold text-amber-300">⚠️ Firestore Rules Update Needed for Admin Sync</p>
+          <p class="text-[11px] leading-relaxed">Your personal attendance works fine, but to publish broadcasts, sudden holidays, and view the squad roster, update your Firestore Rules in Firebase Console to allow <code class="text-amber-300">config</code> and <code class="text-amber-300">members</code>.</p>
+        </div>
+
+        <!-- 1. Live Squad Broadcast Banner Manager -->
+        <div class="frost-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">📢 Live Squad Broadcast</h3>
+            <span class="text-[10px] font-semibold text-slate-400">Shown on Today tab</span>
+          </div>
+          <textarea id="admin-broadcast-input" rows="2" placeholder="e.g. Rain holiday declared today! Or 9:55 AM Python shifted to 2:55 PM..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none resize-none"></textarea>
+          <div class="flex items-center gap-2">
+            <select id="admin-broadcast-type" class="px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-semibold text-white focus:border-sky-400 focus:outline-none">
+              <option value="info">❄️ Info</option>
+              <option value="warning">⚠️ Warning</option>
+              <option value="holiday">🎉 Holiday</option>
+            </select>
+            <button onclick="window.publishBroadcast()" class="flex-1 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs active:scale-95 transition">
+              Publish to All
+            </button>
+            <button onclick="window.clearBroadcast()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs active:scale-95 transition">
+              Clear
             </button>
           </div>
+        </div>
 
-          <button id="btn-signout" onclick="window.handleSignOut()"
-            class="w-full py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-[0.98] transition">
-            Sign Out
+        <!-- 2. Global Sudden Holidays Manager -->
+        <div class="frost-card rounded-2xl p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">🌧️ Global Sudden Holidays</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Auto-merges into every student's calendar &amp; bunk budget.</p>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            <input id="admin-holiday-date" type="date"
+              class="col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white focus:border-sky-400 focus:outline-none" />
+            <input id="admin-holiday-name" type="text" placeholder="Rain Holiday"
+              class="col-span-3 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          </div>
+          <button onclick="window.addAdminHoliday()" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 font-bold text-xs active:scale-95 transition">
+            + Add Global Holiday
           </button>
+          <div id="admin-holidays-list" class="space-y-2 pt-1"></div>
+        </div>
+
+        <!-- 3. Privacy-Safe Squad Roster -->
+        <div class="frost-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">👥 Squad Roster</h3>
+              <p class="text-[10px] text-emerald-300/90 mt-0.5">🔒 Attendance data remains 100% private per student.</p>
+            </div>
+            <span id="admin-roster-count" class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300">0</span>
+          </div>
+          <input id="admin-roster-search" type="text" oninput="window.renderAdminRoster()" placeholder="Search by name or roll number..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
+          <div id="admin-roster-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
         </div>
       </section>
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-zinc-950/92 backdrop-blur-xl border-t border-zinc-800/80 px-2 pt-2 safe-bottom grid grid-cols-4 gap-1">
-      <button onclick="window.switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-indigo-400 bg-indigo-500/15 transition">
+    <!-- Bottom Navigation Bar (4 cols for students, 5 cols for Admin) -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-[#060b14]/92 backdrop-blur-xl border-t border-sky-500/15 px-2 pt-2 safe-bottom grid grid-cols-4 gap-1">
+      <button onclick="window.switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-sky-400 bg-sky-500/15 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-[11px] font-semibold">Today</span>
+        <span class="text-[10px] font-semibold">Today</span>
       </button>
 
-      <button onclick="window.switchTab('subjects')" data-tab="subjects" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+      <button onclick="window.switchTab('subjects')" data-tab="subjects" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
         </svg>
-        <span class="text-[11px] font-semibold">Subjects</span>
+        <span class="text-[10px] font-semibold">Subjects</span>
       </button>
 
-      <button onclick="window.switchTab('timetable')" data-tab="timetable" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+      <button onclick="window.switchTab('timetable')" data-tab="timetable" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
         </svg>
-        <span class="text-[11px] font-semibold">Timetable</span>
+        <span class="text-[10px] font-semibold">Timetable</span>
       </button>
 
-      <button onclick="window.switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+      <button onclick="window.switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
         </svg>
-        <span class="text-[11px] font-semibold">Alerts</span>
+        <span class="text-[10px] font-semibold">Profile</span>
+      </button>
+
+      <button id="nav-admin-btn" onclick="window.switchTab('admin')" data-tab="admin" class="hidden nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-amber-400 hover:text-amber-300 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+        </svg>
+        <span class="text-[10px] font-semibold">Admin</span>
       </button>
     </nav>
   </div>
 
   <!-- MODAL: ADD / EDIT SUBJECT -->
   <div id="subject-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="subject-modal-title" class="text-base font-bold text-white">Add Subject</h3>
-        <button onclick="window.closeModal('subject-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+        <button onclick="window.closeModal('subject-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -496,38 +621,38 @@
         <input type="hidden" id="sub-id" />
         <div class="grid grid-cols-3 gap-2.5">
           <div class="col-span-1">
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Code</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Code</label>
             <input id="sub-code" type="text" required placeholder="PH2001" maxlength="10"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white uppercase focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white uppercase focus:border-sky-400 focus:outline-none" />
           </div>
           <div class="col-span-2">
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Subject Name</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Subject Name</label>
             <input id="sub-name" type="text" required placeholder="Engineering Physics"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div class="col-span-2">
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Faculty</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Faculty</label>
             <input id="sub-faculty" type="text" placeholder="Dr. Name"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
           <div class="col-span-1">
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Credits</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Credits</label>
             <input id="sub-credits" type="number" min="0" max="10" value="3"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Attended (A)</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Attended (A)</label>
             <input id="sub-attended" type="number" min="0" required value="0"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Conducted (C)</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Conducted (C)</label>
             <input id="sub-conducted" type="number" min="0" required value="0"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
         </div>
         <div class="flex gap-2 pt-2">
@@ -536,7 +661,7 @@
             Delete
           </button>
           <button type="submit"
-            class="flex-1 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition">
+            class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
             Save Subject
           </button>
         </div>
@@ -546,42 +671,41 @@
 
   <!-- MODAL: ADD / EDIT TIMETABLE SLOT -->
   <div id="slot-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <h3 id="slot-modal-title" class="text-base font-bold text-white">Add Class Slot</h3>
-        <button onclick="window.closeModal('slot-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800">
+        <button onclick="window.closeModal('slot-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <form id="slot-form" class="space-y-3.5">
         <input type="hidden" id="slot-id" />
         <div>
-          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Subject</label>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Subject</label>
           <select id="slot-subject" required
-            class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none"></select>
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none"></select>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Day of Week</label>
+          <label class="block text-[11px] font-semibold text-slate-400 mb-1">Day of Week</label>
           <select id="slot-day" required
-            class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none">
+            class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none">
             <option value="1">Monday</option>
             <option value="2">Tuesday</option>
             <option value="3">Wednesday</option>
             <option value="4">Thursday</option>
             <option value="5">Friday</option>
-            <option value="6">Saturday</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Start Time</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">Start Time</label>
             <input id="slot-start" type="time" required value="09:55"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-400 mb-1">End Time</label>
+            <label class="block text-[11px] font-semibold text-slate-400 mb-1">End Time</label>
             <input id="slot-end" type="time" required value="11:10"
-              class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-indigo-500 focus:outline-none" />
+              class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:border-sky-400 focus:outline-none" />
           </div>
         </div>
         <div class="flex gap-2 pt-2">
@@ -590,7 +714,7 @@
             Delete
           </button>
           <button type="submit"
-            class="flex-1 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition">
+            class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
             Save Slot
           </button>
         </div>
@@ -600,41 +724,227 @@
 
   <!-- MODAL: CONFIRM RESET -->
   <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Reset to Even Sem Defaults?</h3>
-      <p class="text-xs text-zinc-400 leading-relaxed">
-        This restores the 9 default subjects (0/0), the Mon–Fri timetable, and clears daily logs.
+    <div class="w-full max-w-xs bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Reset to NITPY Defaults?</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        This restores the 9 default subjects (0/0), the Mon–Fri timetable, and clears your daily logs.
       </p>
       <div class="flex gap-2 pt-1">
-        <button onclick="window.closeModal('reset-modal')" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-200 font-semibold text-xs">Cancel</button>
+        <button onclick="window.closeModal('reset-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-xs">Cancel</button>
         <button onclick="window.confirmResetDefaults()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs">Yes, Reset</button>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FIREBASE v11.0.1 & APPLICATION LOGIC                                  -->
+  <!-- INTERACTIVE WINTER SNOWFALL ENGINE                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    (function initSnowfall() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let snowEnabled = localStorage.getItem('bunksquad_snow') !== 'off';
+
+      const flakes = [];
+      const sparks = [];
+      const FLAKE_COUNT = 72;
+
+      const pointer = { x: -999, y: -999, vx: 0, vy: 0, active: false, lastX: 0, lastY: 0 };
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlake(randomY = true) {
+        const depth = Math.random(); // 0 = far, 1 = close
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -10,
+          r: 1.1 + depth * 2.6,
+          vy: 0.45 + depth * 1.15,
+          vx: (Math.random() - 0.5) * 0.4,
+          pushX: 0,
+          pushY: 0,
+          swayAmp: 0.25 + Math.random() * 0.5,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + depth * 0.55
+        };
+      }
+
+      for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(createFlake(true));
+
+      function spawnBurst(x, y) {
+        if (!snowEnabled) return;
+        const count = 8;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const speed = 1.4 + Math.random() * 2.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: 1.4 + Math.random() * 1.6,
+            life: 1
+          });
+        }
+      }
+
+      function updatePointer(x, y, isStart = false) {
+        if (isStart) {
+          pointer.lastX = x;
+          pointer.lastY = y;
+          pointer.vx = 0;
+          pointer.vy = 0;
+        } else {
+          pointer.vx = Math.max(-25, Math.min(25, x - pointer.lastX));
+          pointer.vy = Math.max(-25, Math.min(25, y - pointer.lastY));
+          pointer.lastX = x;
+          pointer.lastY = y;
+        }
+        pointer.x = x;
+        pointer.y = y;
+        pointer.active = true;
+      }
+
+      window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY, false), { passive: true });
+      window.addEventListener('pointerdown', (e) => {
+        updatePointer(e.clientX, e.clientY, true);
+        spawnBurst(e.clientX, e.clientY);
+      }, { passive: true });
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY, true);
+          spawnBurst(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY, false);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+      window.addEventListener('mouseleave', () => { pointer.active = false; }, { passive: true });
+      window.addEventListener('resize', resize);
+
+      function syncSnowButton() {
+        const btn = document.getElementById('btn-snow-toggle');
+        if (!btn) return;
+        btn.style.opacity = snowEnabled ? '1' : '0.45';
+        canvas.style.display = snowEnabled ? 'block' : 'none';
+      }
+
+      window.toggleSnowfall = () => {
+        snowEnabled = !snowEnabled;
+        localStorage.setItem('bunksquad_snow', snowEnabled ? 'on' : 'off');
+        syncSnowButton();
+      };
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!snowEnabled) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const radius = 115;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.swayPhase += 0.015;
+
+          if (pointer.active) {
+            const dx = f.x - pointer.x;
+            const dy = f.y - pointer.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < radius * radius && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / radius);
+              // Gentle repulsion + swipe carry
+              f.pushX += (dx / dist) * force * 0.65 + pointer.vx * force * 0.09;
+              f.pushY += (dy / dist) * force * 0.65 + pointer.vy * force * 0.09;
+            }
+          }
+
+          f.pushX *= 0.93;
+          f.pushY *= 0.93;
+
+          f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp + f.pushX;
+          f.y += f.vy + f.pushY;
+
+          if (f.y > height + 10) {
+            f.y = -10;
+            f.x = Math.random() * width;
+            f.pushX = 0; f.pushY = 0;
+          }
+          if (f.x > width + 12) f.x = -12;
+          if (f.x < -12) f.x = width + 12;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`;
+          ctx.fill();
+        }
+
+        // Tap burst mini-flakes
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.95;
+          s.vy = s.vy * 0.95 + 0.04;
+          s.life -= 0.032;
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(186, 230, 253, ${s.life * 0.9})`;
+          ctx.fill();
+        }
+
+        pointer.vx *= 0.85;
+        pointer.vy *= 0.85;
+      }
+
+      window.addEventListener('load', () => {
+        resize();
+        syncSnowButton();
+        animate();
+      });
+    })();
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE v10.14.1 & APPLICATION LOGIC                                 -->
   <!-- ===================================================================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
       getAuth,
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      updateProfile,
       GoogleAuthProvider,
       signInWithPopup,
       signOut
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
       getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+      setDoc,
+      collection,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. EXACT FIREBASE CONFIG
+    // 1. EXACT FIREBASE CONFIG & CONSTANTS
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCSUHvjblhwJQZkwcW_lD-VgRCiO2EzrNQ",
@@ -645,14 +955,15 @@
       appId: "1:1035427315138:web:cb6fe40569aedb7961aa5b"
     };
 
+    const ALLOWED_DOMAIN = '@nitpy.ac.in';
+    const ADMIN_EMAIL = 'ee26b1004@nitpy.ac.in';
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const LOCAL_STORAGE_KEY = 'bunksquad_even2026_27_local_v1';
-
     // =========================================================================
-    // 2. EVEN SEMESTER 2026–27 CALENDAR & DEFAULTS
+    // 2. NITPY EVEN SEMESTER 2026–27 DEFAULTS & CALENDAR
     // =========================================================================
     const SEM_START = '2027-01-04';
     const SEM_END = '2027-04-30';
@@ -686,7 +997,7 @@
       '2027-04-30': 'FA-Laboratory (Last Working Day)'
     };
 
-    const CALENDAR_TIMELINE = [
+    const BASE_CALENDAR_TIMELINE = [
       { start: '2027-01-04', end: '2027-01-04', title: 'Commencement of Classes', type: 'milestone' },
       { start: '2027-01-14', end: '2027-01-14', title: 'Makar Sankranti', type: 'holiday' },
       { start: '2027-01-15', end: '2027-01-15', title: 'Pongal', type: 'holiday' },
@@ -699,7 +1010,8 @@
       { start: '2027-04-06', end: '2027-04-09', title: 'CA-2 Exams', type: 'exam' },
       { start: '2027-04-19', end: '2027-04-19', title: 'Mahavir Jayanti', type: 'holiday' },
       { start: '2027-04-26', end: '2027-04-30', title: 'FA-Laboratory (Last Working Day: Apr 30)', type: 'exam' },
-      { start: '2027-05-03', end: '2027-05-12', title: 'FA-Theory Exams', type: 'exam' }
+      { start: '2027-05-03', end: '2027-05-12', title: 'FA-Theory Exams', type: 'exam' },
+      { start: '2027-05-13', end: '2027-05-13', title: 'Student Vacation Starts', type: 'milestone' }
     ];
 
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -708,6 +1020,7 @@
 
     function createDefaultData() {
       return {
+        customName: '',
         subjects: [
           { id: 'HS2001', code: 'HS2001', name: 'Communicative English', credits: 3, faculty: 'Dr. Smrutisikta Mishra', attended: 0, conducted: 0 },
           { id: 'MA2002', code: 'MA2002', name: 'Differential Equations', credits: 3, faculty: 'Dr. Bidwan Chakraborty', attended: 0, conducted: 0 },
@@ -728,7 +1041,7 @@
           // Tuesday (2)
           { id: 'tue_1', day: 2, startTime: '09:55', endTime: '11:10', subjectId: 'HS2001' },
           { id: 'tue_2', day: 2, startTime: '11:20', endTime: '12:35', subjectId: 'MA2002' },
-          { id: 'tue_3', day: 2, startTime: '14:55', endTime: '17:35', subjectId: 'CS1502' },
+          { id: 'tue_3', day: 2, startTime: '13:30', endTime: '16:10', subjectId: 'CS1502' },
           // Wednesday (3)
           { id: 'wed_1', day: 3, startTime: '09:55', endTime: '11:10', subjectId: 'PH2001' },
           { id: 'wed_2', day: 3, startTime: '11:20', endTime: '12:35', subjectId: 'HS2001' },
@@ -760,20 +1073,52 @@
       return new Date(y, m - 1, d);
     }
 
-    // App State
+    // Application State
     let currentUser = null;
-    let isGuestMode = false;
+    let isAdminUser = false;
     let state = createDefaultData();
+    let globalBroadcast = null;
+    let adminHolidays = []; // [{ date: 'YYYY-MM-DD', name: '...' }]
+    let squadRoster = [];
+    let unsubBroadcast = null;
+    let unsubHolidays = null;
+
     let activeTab = 'today';
     let selectedDateKey = toDateKey(new Date());
-    let selectedTimetableDay = (new Date().getDay() >= 1 && new Date().getDay() <= 6) ? new Date().getDay() : 1;
+    let selectedTimetableDay = (new Date().getDay() >= 1 && new Date().getDay() <= 5) ? new Date().getDay() : 1;
     let subjectFilter = 'all';
     let authMode = 'signin';
     let undoStacks = {};
     let notifiedKeys = new Set();
 
     // =========================================================================
-    // 3. UI HELPERS & SYNC STATUS PILL
+    // 3. IDENTITY & MERGED HOLIDAY HELPERS
+    // =========================================================================
+    function isNitpyEmail(email) {
+      return typeof email === 'string' && email.trim().toLowerCase().endsWith(ALLOWED_DOMAIN);
+    }
+
+    function extractRollNumber(email) {
+      if (!email || !email.includes('@')) return 'STUDENT';
+      return email.split('@')[0].trim().toUpperCase();
+    }
+
+    function getStudentDisplayName() {
+      if (state.customName && state.customName.trim()) return state.customName.trim();
+      if (currentUser?.displayName && currentUser.displayName.trim()) return currentUser.displayName.trim();
+      return `Student ${extractRollNumber(currentUser?.email)}`;
+    }
+
+    function getMergedHolidaysMap() {
+      const merged = { ...OFFICIAL_HOLIDAYS };
+      adminHolidays.forEach(h => {
+        if (h?.date && h?.name) merged[h.date] = h.name;
+      });
+      return merged;
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS
     // =========================================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
@@ -781,7 +1126,7 @@
         success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
         error: 'bg-rose-950/95 border-rose-500/40 text-rose-200',
         warn: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
-        info: 'bg-zinc-900/95 border-zinc-700 text-zinc-100'
+        info: 'bg-slate-900/95 border-sky-500/30 text-slate-100'
       };
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-xs font-semibold shadow-xl backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
@@ -799,23 +1144,20 @@
       const text = document.getElementById('sync-status-text');
       if (mode === 'saving') {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-        text.textContent = 'Saving...';
+        text.textContent = 'Saving';
       } else if (mode === 'synced') {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        text.textContent = 'Cloud Synced';
-      } else if (mode === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-        text.textContent = 'Sync Error';
+        text.textContent = 'Synced';
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-indigo-400';
-        text.textContent = 'Local Mode';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        text.textContent = 'Error';
       }
     }
 
     window.closeModal = (id) => document.getElementById(id).classList.add('hidden');
 
     // =========================================================================
-    // 4. STORAGE & STRICT PRIVATE FIRESTORE SYNC
+    // 5. FIRESTORE SYNC (EXACT PATH: users/{uid}/appData/state)
     // =========================================================================
     function getUserDocRef(uid) {
       return doc(db, 'users', uid, 'appData', 'state');
@@ -824,6 +1166,7 @@
     function normalizeState(raw) {
       const def = createDefaultData();
       return {
+        customName: typeof raw?.customName === 'string' ? raw.customName : '',
         subjects: Array.isArray(raw?.subjects) ? raw.subjects : def.subjects,
         timetable: Array.isArray(raw?.timetable) ? raw.timetable : def.timetable,
         logs: raw?.logs && typeof raw.logs === 'object' ? raw.logs : {},
@@ -835,16 +1178,6 @@
     }
 
     async function persistState() {
-      if (isGuestMode) {
-        try {
-          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
-          setSyncPill('local');
-        } catch (err) {
-          console.error('LocalStorage error:', err);
-        }
-        return;
-      }
-
       if (!currentUser) return;
       setSyncPill('saving');
       try {
@@ -856,7 +1189,7 @@
       } catch (err) {
         console.error('Firestore save error:', err);
         setSyncPill('error');
-        showToast('Cloud save failed. Check your connection or Firestore rules.', 'error');
+        showToast('Cloud save failed. Check connection.', 'error');
       }
     }
 
@@ -874,39 +1207,85 @@
       } catch (err) {
         console.error('Firestore load error:', err);
         setSyncPill('error');
-        showToast('Could not load cloud data. Verify Firestore rules are published.', 'error');
+        showToast('Could not load cloud data.', 'error');
       }
       renderAll();
     }
 
-    window.forceSyncNow = async () => {
-      if (isGuestMode) {
-        await persistState();
-        showToast('Saved to this device (Local Mode).', 'info');
-      } else {
-        await persistState();
-        showToast('Synced to Firebase Cloud!', 'success');
+    // Privacy-safe directory registration (ZERO attendance numbers)
+    async function registerMemberDirectory() {
+      if (!currentUser) return;
+      try {
+        await setDoc(doc(db, 'members', currentUser.uid), {
+          name: getStudentDisplayName(),
+          rollNo: extractRollNumber(currentUser.email),
+          email: currentUser.email.toLowerCase(),
+          lastSeen: Date.now()
+        }, { merge: true });
+      } catch {
+        // Silently ignore if admin rules haven't been published yet
       }
-    };
+    }
+
+    function startGlobalConfigListeners() {
+      stopGlobalConfigListeners();
+      try {
+        unsubBroadcast = onSnapshot(
+          doc(db, 'config', 'broadcast'),
+          (snap) => {
+            globalBroadcast = snap.exists() ? snap.data() : null;
+            renderBroadcastBanner();
+            if (isAdminUser && globalBroadcast?.message) {
+              const inp = document.getElementById('admin-broadcast-input');
+              if (inp && !inp.value) inp.value = globalBroadcast.message;
+            }
+          },
+          () => { /* Rules not yet updated for config */ }
+        );
+
+        unsubHolidays = onSnapshot(
+          doc(db, 'config', 'holidays'),
+          (snap) => {
+            adminHolidays = (snap.exists() && Array.isArray(snap.data().list)) ? snap.data().list : [];
+            renderAll();
+            if (isAdminUser) renderAdminHolidaysList();
+          },
+          () => { /* Rules not yet updated for config */ }
+        );
+      } catch {
+        // Ignore gracefully
+      }
+    }
+
+    function stopGlobalConfigListeners() {
+      if (unsubBroadcast) { unsubBroadcast(); unsubBroadcast = null; }
+      if (unsubHolidays) { unsubHolidays(); unsubHolidays = null; }
+    }
 
     // =========================================================================
-    // 5. AUTHENTICATION FLOW
+    // 6. AUTHENTICATION FLOW (STRICT @nitpy.ac.in ONLY)
     // =========================================================================
     window.setAuthMode = (mode) => {
       authMode = mode;
       const signinTab = document.getElementById('auth-tab-signin');
       const signupTab = document.getElementById('auth-tab-signup');
       const submitBtn = document.getElementById('auth-submit-btn');
+      const nameWrap = document.getElementById('auth-name-wrap');
+      const nameInput = document.getElementById('auth-name');
       document.getElementById('auth-error').classList.add('hidden');
 
       if (mode === 'signin') {
-        signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-zinc-800 text-white shadow transition';
-        signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-zinc-400 hover:text-zinc-200 transition';
-        submitBtn.textContent = 'Sign In';
+        signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-slate-800 text-white shadow transition';
+        signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-slate-200 transition';
+        submitBtn.textContent = 'Sign In with College ID';
+        nameWrap.classList.add('hidden');
+        nameInput.required = false;
       } else {
-        signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-zinc-800 text-white shadow transition';
-        signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-zinc-400 hover:text-zinc-200 transition';
-        submitBtn.textContent = 'Create Account';
+        signupTab.className = 'py-2.5 text-sm font-semibold rounded-xl bg-slate-800 text-white shadow transition';
+        signinTab.className = 'py-2.5 text-sm font-semibold rounded-xl text-slate-400 hover:text-slate-200 transition';
+        submitBtn.textContent = 'Create College Account';
+        nameWrap.classList.remove('hidden');
+        nameInput.required = true;
       }
     };
 
@@ -919,110 +1298,230 @@
     function friendlyAuthError(err) {
       const code = err?.code || '';
       if (code.includes('unauthorized-domain')) {
-        return `This domain (${window.location.hostname}) is not authorized yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
+        return `Domain (${window.location.hostname}) not authorized in Firebase Authentication → Settings → Authorized domains.`;
       }
-      if (code.includes('popup-blocked') || code.includes('cancelled-popup-request')) {
-        return 'Popup was blocked. If you opened this link inside WhatsApp/Instagram, tap ⋮ → Open in Chrome.';
-      }
-      if (code.includes('popup-closed-by-user')) {
-        return 'Google sign-in popup was closed before finishing.';
-      }
+      if (code.includes('popup-blocked')) return 'Popup blocked. Open this link in Chrome (not WhatsApp browser).';
+      if (code.includes('popup-closed-by-user')) return 'Google sign-in popup was closed.';
       if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) {
         return 'Invalid email or password. Double-check or switch to Create Account.';
       }
-      if (code.includes('email-already-in-use')) {
-        return 'This email already has an account. Switch to Sign In.';
-      }
-      if (code.includes('weak-password')) {
-        return 'Password must be at least 6 characters.';
-      }
-      if (code.includes('operation-not-allowed')) {
-        return 'This sign-in method is not enabled in Firebase Authentication yet.';
-      }
-      return err?.message || 'Authentication failed. Try Email/Password or Offline Guest Mode.';
+      if (code.includes('email-already-in-use')) return 'This college email already has an account. Switch to Sign In.';
+      if (code.includes('weak-password')) return 'Password must be at least 6 characters.';
+      return err?.message || 'Authentication failed.';
     }
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       document.getElementById('auth-error').classList.add('hidden');
+
       const email = document.getElementById('auth-email').value.trim();
       const password = document.getElementById('auth-password').value;
+      const fullName = document.getElementById('auth-name').value.trim();
+
+      if (!isNitpyEmail(email)) {
+        return showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+      }
+
       const btn = document.getElementById('auth-submit-btn');
       btn.disabled = true;
       btn.textContent = authMode === 'signin' ? 'Signing in...' : 'Creating account...';
 
       try {
-        isGuestMode = false;
         if (authMode === 'signin') {
           await signInWithEmailAndPassword(auth, email, password);
         } else {
-          await createUserWithEmailAndPassword(auth, email, password);
+          if (!fullName) {
+            btn.disabled = false;
+            btn.textContent = 'Create College Account';
+            return showAuthError('Please enter your Full Name.');
+          }
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: fullName });
+          state.customName = fullName;
         }
       } catch (err) {
         showAuthError(friendlyAuthError(err));
       } finally {
         btn.disabled = false;
-        btn.textContent = authMode === 'signin' ? 'Sign In' : 'Create Account';
+        btn.textContent = authMode === 'signin' ? 'Sign In with College ID' : 'Create College Account';
       }
     });
 
     document.getElementById('btn-google-signin').addEventListener('click', async () => {
       document.getElementById('auth-error').classList.add('hidden');
       try {
-        isGuestMode = false;
         const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
+        provider.setCustomParameters({ hd: 'nitpy.ac.in', prompt: 'select_account' });
+        const result = await signInWithPopup(auth, provider);
+        if (!isNitpyEmail(result.user?.email)) {
+          await signOut(auth);
+          showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+        }
       } catch (err) {
         showAuthError(friendlyAuthError(err));
       }
     });
 
-    document.getElementById('btn-guest-signin').addEventListener('click', () => {
-      isGuestMode = true;
-      currentUser = null;
-      try {
-        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
-        state = saved ? normalizeState(JSON.parse(saved)) : createDefaultData();
-      } catch {
-        state = createDefaultData();
-      }
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      document.getElementById('profile-email').textContent = 'Offline Guest';
-      document.getElementById('profile-mode').textContent = 'Saved locally on this browser';
-      setSyncPill('local');
-      renderAll();
-      showToast('Opened in Offline Guest Mode', 'info');
-    });
-
     window.handleSignOut = async () => {
-      if (isGuestMode) {
-        isGuestMode = false;
-        document.getElementById('app-shell').classList.add('hidden');
-        document.getElementById('auth-screen').classList.remove('hidden');
-        showToast('Exited Guest Mode', 'info');
-        return;
-      }
+      stopGlobalConfigListeners();
       await signOut(auth);
       showToast('Signed out safely.', 'info');
     };
 
     // =========================================================================
-    // 6. FULL-SEMESTER BUNK BUDGET & STRICT 75% ENGINE
+    // 7. ADMIN COMMAND ACTIONS (ee26b1004@nitpy.ac.in ONLY)
+    // =========================================================================
+    function showAdminRulesHint() {
+      document.getElementById('admin-rules-hint').classList.remove('hidden');
+    }
+
+    window.publishBroadcast = async () => {
+      if (!isAdminUser) return;
+      const message = document.getElementById('admin-broadcast-input').value.trim();
+      const type = document.getElementById('admin-broadcast-type').value;
+      if (!message) return showToast('Type a broadcast message first.', 'warn');
+      try {
+        await setDoc(doc(db, 'config', 'broadcast'), {
+          message,
+          type,
+          updatedAt: Date.now(),
+          updatedBy: currentUser.email
+        });
+        showToast('Broadcast published to all students!', 'success');
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied. Update Firestore rules for config.', 'error');
+      }
+    };
+
+    window.clearBroadcast = async () => {
+      if (!isAdminUser) return;
+      try {
+        await setDoc(doc(db, 'config', 'broadcast'), {
+          message: '',
+          type: 'info',
+          updatedAt: Date.now(),
+          updatedBy: currentUser.email
+        });
+        document.getElementById('admin-broadcast-input').value = '';
+        showToast('Broadcast cleared.', 'info');
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied. Update Firestore rules.', 'error');
+      }
+    };
+
+    window.addAdminHoliday = async () => {
+      if (!isAdminUser) return;
+      const date = document.getElementById('admin-holiday-date').value;
+      const name = document.getElementById('admin-holiday-name').value.trim();
+      if (!date || !name) return showToast('Enter both date and holiday name.', 'warn');
+
+      const updated = [...adminHolidays.filter(h => h.date !== date), { date, name }]
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      try {
+        await setDoc(doc(db, 'config', 'holidays'), { list: updated, updatedAt: Date.now() });
+        document.getElementById('admin-holiday-name').value = '';
+        showToast(`Added global holiday: ${name}`, 'success');
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied. Update Firestore rules.', 'error');
+      }
+    };
+
+    window.removeAdminHoliday = async (date) => {
+      if (!isAdminUser) return;
+      const updated = adminHolidays.filter(h => h.date !== date);
+      try {
+        await setDoc(doc(db, 'config', 'holidays'), { list: updated, updatedAt: Date.now() });
+        showToast('Global holiday removed.', 'warn');
+      } catch (err) {
+        console.error(err);
+        showAdminRulesHint();
+        showToast('Permission denied.', 'error');
+      }
+    };
+
+    function renderAdminHolidaysList() {
+      const el = document.getElementById('admin-holidays-list');
+      if (!el) return;
+      if (adminHolidays.length === 0) {
+        el.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">No sudden holidays added yet.</p>`;
+        return;
+      }
+      el.innerHTML = adminHolidays.map(h => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800">
+          <div class="min-w-0">
+            <span class="font-mono text-[10px] font-bold text-emerald-300">${h.date}</span>
+            <p class="text-xs font-semibold text-white truncate">${h.name}</p>
+          </div>
+          <button onclick="window.removeAdminHoliday('${h.date}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 text-[11px] font-bold">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    async function loadAdminRoster() {
+      if (!isAdminUser) return;
+      try {
+        const snap = await getDocs(collection(db, 'members'));
+        squadRoster = snap.docs
+          .map(d => d.data())
+          .sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+        window.renderAdminRoster();
+      } catch (err) {
+        console.error('Roster load error:', err);
+        showAdminRulesHint();
+      }
+    }
+
+    window.renderAdminRoster = () => {
+      const q = (document.getElementById('admin-roster-search')?.value || '').trim().toLowerCase();
+      const filtered = squadRoster.filter(m =>
+        (m.name || '').toLowerCase().includes(q) ||
+        (m.rollNo || '').toLowerCase().includes(q) ||
+        (m.email || '').toLowerCase().includes(q)
+      );
+      document.getElementById('admin-roster-count').textContent = `${squadRoster.length} joined`;
+      const listEl = document.getElementById('admin-roster-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">No matching students found.</p>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(m => {
+        const seen = m.lastSeen ? new Date(m.lastSeen).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—';
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${m.name || 'Student'}</p>
+              <p class="font-mono text-[10px] text-sky-300">${m.rollNo || ''}</p>
+            </div>
+            <span class="shrink-0 text-[10px] text-slate-400">Active ${seen}</span>
+          </div>
+        `;
+      }).join('');
+    };
+
+    // =========================================================================
+    // 8. FULL-SEMESTER BUNK BUDGET & STRICT 75% ENGINE
     // =========================================================================
     function computeSemesterSlotsBySubject() {
       const counts = {};
       state.subjects.forEach(s => { counts[s.id] = 0; });
 
-      const weekdayCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+      const holidays = getMergedHolidaysMap();
+      const weekdayCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       const cur = parseDateKey(SEM_START);
       const end = parseDateKey(SEM_END);
 
       while (cur <= end) {
         const dow = cur.getDay();
         const key = toDateKey(cur);
-        if (dow >= 1 && dow <= 6) {
-          const isHoliday = Boolean(OFFICIAL_HOLIDAYS[key]);
+        if (dow >= 1 && dow <= 5) {
+          const isHoliday = Boolean(holidays[key]);
           const isExamOrEvent = state.settings.excludeExamEventDays && Boolean(EXAM_AND_EVENT_DAYS[key]);
           if (!isHoliday && !isExamOrEvent) {
             weekdayCounts[dow] += 1;
@@ -1036,7 +1535,6 @@
           counts[sl.subjectId] += weekdayCounts[sl.day];
         }
       });
-
       return counts;
     }
 
@@ -1046,14 +1544,10 @@
 
       if (C === 0) {
         return {
-          pct: 0,
-          pctDisplay: '—',
-          statusText: 'No classes conducted yet',
-          ifBunkPct: '0.0',
-          colorHex: '#71717a',
-          badgeClass: 'bg-zinc-800/80 text-zinc-300 border-zinc-700',
-          textClass: 'text-zinc-400',
-          tier: 'unstarted'
+          pct: 0, pctDisplay: '—', statusText: 'No classes conducted yet',
+          ifBunkPct: '0.0', colorHex: '#64748b',
+          badgeClass: 'bg-slate-800/80 text-slate-300 border-slate-700',
+          textClass: 'text-slate-400', tier: 'unstarted'
         };
       }
 
@@ -1065,43 +1559,34 @@
         const safeBunks = Math.floor((A / 0.75) - C);
         if (pct < 80) {
           return {
-            pct,
-            pctDisplay: `${pctStr}%`,
+            pct, pctDisplay: `${pctStr}%`,
             statusText: safeBunks === 0 ? '0 safe bunks — attend next!' : `Can bunk ${safeBunks} ${safeBunks === 1 ? 'class' : 'classes'}`,
-            ifBunkPct,
-            colorHex: '#f59e0b',
+            ifBunkPct, colorHex: '#f59e0b',
             badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-            textClass: 'text-amber-400',
-            tier: 'warning'
+            textClass: 'text-amber-400', tier: 'warning'
           };
         }
         return {
-          pct,
-          pctDisplay: `${pctStr}%`,
+          pct, pctDisplay: `${pctStr}%`,
           statusText: `Can bunk ${safeBunks} ${safeBunks === 1 ? 'class' : 'classes'}`,
-          ifBunkPct,
-          colorHex: '#10b981',
+          ifBunkPct, colorHex: '#10b981',
           badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-          textClass: 'text-emerald-400',
-          tier: 'safe'
+          textClass: 'text-emerald-400', tier: 'safe'
         };
       } else {
         const needed = Math.max(0, 3 * C - 4 * A);
         return {
-          pct,
-          pctDisplay: `${pctStr}%`,
+          pct, pctDisplay: `${pctStr}%`,
           statusText: `Attend next ${needed} straight to hit 75%`,
-          ifBunkPct,
-          colorHex: '#f43f5e',
+          ifBunkPct, colorHex: '#f43f5e',
           badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-          textClass: 'text-rose-400',
-          tier: 'danger'
+          textClass: 'text-rose-400', tier: 'danger'
         };
       }
     }
 
     // =========================================================================
-    // 7. SUBJECT QUICK ACTIONS & CRUD
+    // 9. SUBJECT, TODAY & TIMETABLE HANDLERS
     // =========================================================================
     function pushUndo(sub) {
       if (!undoStacks[sub.id]) undoStacks[sub.id] = [];
@@ -1131,16 +1616,12 @@
       showToast(`Reverted ${sub.code}`, 'info');
     };
 
-    window.setSubjectFilter = (filter) => {
-      subjectFilter = filter;
-      renderSubjectsTab();
-    };
+    window.setSubjectFilter = (f) => { subjectFilter = f; renderSubjectsTab(); };
 
     window.openSubjectModal = (subjectId = null) => {
       const modal = document.getElementById('subject-modal');
       const title = document.getElementById('subject-modal-title');
       const delBtn = document.getElementById('btn-delete-subject');
-
       if (subjectId) {
         const sub = state.subjects.find(s => s.id === subjectId);
         if (!sub) return;
@@ -1201,40 +1682,21 @@
       showToast('Subject deleted', 'warn');
     };
 
-    // =========================================================================
-    // 8. TODAY TAB: DATE PICKER & ONE-TAP LOGGING
-    // =========================================================================
-    window.onDatePickerChange = (val) => {
-      if (!val) return;
-      selectedDateKey = val;
-      renderTodayTab();
-    };
-
-    window.shiftSelectedDate = (deltaDays) => {
+    window.onDatePickerChange = (val) => { if (val) { selectedDateKey = val; renderTodayTab(); } };
+    window.shiftSelectedDate = (delta) => {
       const d = parseDateKey(selectedDateKey);
-      d.setDate(d.getDate() + deltaDays);
+      d.setDate(d.getDate() + delta);
       selectedDateKey = toDateKey(d);
       renderTodayTab();
     };
-
-    window.jumpToToday = () => {
-      selectedDateKey = toDateKey(new Date());
-      renderTodayTab();
-    };
-
-    window.jumpToSemStart = () => {
-      selectedDateKey = SEM_START;
-      renderTodayTab();
-      showToast('Jumped to Day 1 (Jan 4, 2027)', 'info');
-    };
+    window.jumpToToday = () => { selectedDateKey = toDateKey(new Date()); renderTodayTab(); };
+    window.jumpToSemStart = () => { selectedDateKey = SEM_START; renderTodayTab(); showToast('Jumped to Day 1 (Jan 4, 2027)', 'info'); };
 
     window.markDateSlot = async (dateKey, slotId, subjectId, newStatus) => {
       const sub = state.subjects.find(s => s.id === subjectId);
       if (!sub) return;
-
       const logKey = `${dateKey}_${slotId}`;
-      const existing = state.logs[logKey];
-      const prevStatus = existing ? existing.status : null;
+      const prevStatus = state.logs[logKey]?.status || null;
 
       if (prevStatus === 'present') {
         sub.attended = Math.max(0, sub.attended - 1);
@@ -1246,62 +1708,40 @@
       if (prevStatus === newStatus) {
         delete state.logs[logKey];
       } else {
-        if (newStatus === 'present') {
-          sub.attended += 1;
-          sub.conducted += 1;
-        } else if (newStatus === 'bunked') {
-          sub.conducted += 1;
-        }
+        if (newStatus === 'present') { sub.attended += 1; sub.conducted += 1; }
+        else if (newStatus === 'bunked') { sub.conducted += 1; }
         state.logs[logKey] = { status: newStatus, subjectId, timestamp: Date.now() };
       }
-
       renderAll();
       await persistState();
     };
 
-    // =========================================================================
-    // 9. TIMETABLE CRUD
-    // =========================================================================
-    window.selectTimetableDay = (dayNum) => {
-      selectedTimetableDay = dayNum;
-      renderTimetableTab();
-    };
+    window.selectTimetableDay = (d) => { selectedTimetableDay = d; renderTimetableTab(); };
 
     window.openSlotModal = (slotId = null) => {
-      if (state.subjects.length === 0) {
-        showToast('Add a subject first!', 'warn');
-        window.switchTab('subjects');
-        return;
-      }
-
+      if (state.subjects.length === 0) return showToast('Add a subject first!', 'warn');
       const modal = document.getElementById('slot-modal');
-      const title = document.getElementById('slot-modal-title');
-      const delBtn = document.getElementById('btn-delete-slot');
       const select = document.getElementById('slot-subject');
-
-      select.innerHTML = state.subjects
-        .map(s => `<option value="${s.id}">${s.code} — ${s.name}</option>`)
-        .join('');
+      select.innerHTML = state.subjects.map(s => `<option value="${s.id}">${s.code} — ${s.name}</option>`).join('');
 
       if (slotId) {
-        const sl = state.timetable.find(item => item.id === slotId);
+        const sl = state.timetable.find(i => i.id === slotId);
         if (!sl) return;
-        title.textContent = 'Edit Class Slot';
+        document.getElementById('slot-modal-title').textContent = 'Edit Class Slot';
         document.getElementById('slot-id').value = sl.id;
         select.value = sl.subjectId;
         document.getElementById('slot-day').value = sl.day;
         document.getElementById('slot-start').value = sl.startTime;
         document.getElementById('slot-end').value = sl.endTime;
-        delBtn.classList.remove('hidden');
+        document.getElementById('btn-delete-slot').classList.remove('hidden');
       } else {
-        title.textContent = 'Add Class Slot';
+        document.getElementById('slot-modal-title').textContent = 'Add Class Slot';
         document.getElementById('slot-id').value = '';
         document.getElementById('slot-day').value = selectedTimetableDay;
         document.getElementById('slot-start').value = '09:55';
         document.getElementById('slot-end').value = '11:10';
-        delBtn.classList.add('hidden');
+        document.getElementById('btn-delete-slot').classList.add('hidden');
       }
-
       modal.classList.remove('hidden');
     };
 
@@ -1314,12 +1754,11 @@
       const endTime = document.getElementById('slot-end').value;
 
       if (id) {
-        const sl = state.timetable.find(item => item.id === id);
+        const sl = state.timetable.find(i => i.id === id);
         if (sl) Object.assign(sl, { subjectId, day, startTime, endTime });
       } else {
         state.timetable.push({ id: 'sl_' + Date.now(), day, startTime, endTime, subjectId });
       }
-
       selectedTimetableDay = day;
       window.closeModal('slot-modal');
       renderAll();
@@ -1330,7 +1769,7 @@
     window.deleteSlot = async (explicitId = null) => {
       const id = explicitId || document.getElementById('slot-id').value;
       if (!id) return;
-      state.timetable = state.timetable.filter(item => item.id !== id);
+      state.timetable = state.timetable.filter(i => i.id !== id);
       window.closeModal('slot-modal');
       renderAll();
       await persistState();
@@ -1338,127 +1777,64 @@
     };
 
     // =========================================================================
-    // 10. SETTINGS, BACKUP/RESTORE, WEB ALERTS & .ICS EXPORT
+    // 10. PROFILE, ALERTS, .ICS EXPORT & SETTINGS
     // =========================================================================
+    window.toggleInlineNameEdit = () => {
+      const box = document.getElementById('inline-name-editor');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        document.getElementById('edit-name-input').value = getStudentDisplayName();
+        document.getElementById('edit-name-input').focus();
+      }
+    };
+
+    window.saveCustomName = async () => {
+      const newName = document.getElementById('edit-name-input').value.trim();
+      if (!newName) return showToast('Name cannot be empty.', 'warn');
+      state.customName = newName;
+      document.getElementById('inline-name-editor').classList.add('hidden');
+      renderIdentityUI();
+      await persistState();
+      await registerMemberDirectory();
+      showToast('Display name updated!', 'success');
+    };
+
+    window.forceSyncNow = async () => {
+      await persistState();
+      showToast('Synced to Firebase Cloud!', 'success');
+    };
+
     window.toggleExcludeExamDays = async () => {
       state.settings.excludeExamEventDays = !state.settings.excludeExamEventDays;
       renderAll();
       await persistState();
-      showToast(
-        state.settings.excludeExamEventDays
-          ? 'Excluded exam & event days from semester total'
-          : 'Included exam & event days in semester total',
-        'info'
-      );
     };
 
     window.openResetModal = () => document.getElementById('reset-modal').classList.remove('hidden');
 
     window.confirmResetDefaults = async () => {
+      const keptName = state.customName;
       state = createDefaultData();
+      state.customName = keptName;
       undoStacks = {};
       window.closeModal('reset-modal');
       renderAll();
       await persistState();
-      showToast('Restored Even Sem 2026–27 defaults!', 'success');
+      showToast('Restored NITPY Even Sem defaults!', 'success');
     };
-
-    window.exportJSON = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `bunksquad-backup-${toDateKey(new Date())}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded!', 'success');
-    };
-
-    window.importJSON = (event) => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          state = normalizeState(parsed);
-          renderAll();
-          await persistState();
-          showToast('Backup restored successfully!', 'success');
-        } catch {
-          showToast('Invalid JSON backup file.', 'error');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    };
-
-    function updateSettingsUI() {
-      const statusEl = document.getElementById('notif-perm-status');
-      const toggleBtn = document.getElementById('btn-toggle-alerts');
-      const knob = document.getElementById('toggle-alerts-knob');
-
-      if (!('Notification' in window)) {
-        statusEl.textContent = 'Browser alerts unsupported — use .ics export below';
-      } else {
-        statusEl.textContent = `Permission: ${Notification.permission.toUpperCase()}`;
-      }
-
-      if (state.settings.browserAlerts) {
-        toggleBtn.classList.remove('bg-zinc-800');
-        toggleBtn.classList.add('bg-indigo-500');
-        knob.classList.remove('bg-zinc-400', 'translate-x-0');
-        knob.classList.add('bg-white', 'translate-x-5');
-      } else {
-        toggleBtn.classList.add('bg-zinc-800');
-        toggleBtn.classList.remove('bg-indigo-500');
-        knob.classList.add('bg-zinc-400', 'translate-x-0');
-        knob.classList.remove('bg-white', 'translate-x-5');
-      }
-
-      const exBtn = document.getElementById('btn-toggle-exclude');
-      const exKnob = document.getElementById('toggle-exclude-knob');
-      if (state.settings.excludeExamEventDays) {
-        exBtn.classList.remove('bg-zinc-800');
-        exBtn.classList.add('bg-indigo-500');
-        exKnob.classList.remove('bg-zinc-400', 'translate-x-0');
-        exKnob.classList.add('bg-white', 'translate-x-5');
-      } else {
-        exBtn.classList.add('bg-zinc-800');
-        exBtn.classList.remove('bg-indigo-500');
-        exKnob.classList.add('bg-zinc-400', 'translate-x-0');
-        exKnob.classList.remove('bg-white', 'translate-x-5');
-      }
-    }
 
     window.requestNotifPermission = async () => {
-      if (!('Notification' in window)) {
-        showToast('Use the .ics Calendar Export below for phone alerts!', 'warn');
-        return;
-      }
+      if (!('Notification' in window)) return showToast('Use the .ics Calendar Export below!', 'warn');
       const perm = await Notification.requestPermission();
       updateSettingsUI();
-      if (perm === 'granted') {
-        showToast('Notification permission granted!', 'success');
-      } else {
-        showToast('Permission not granted. Use .ics export instead.', 'warn');
-      }
+      showToast(perm === 'granted' ? 'Notification permission granted!' : 'Permission denied. Use .ics export.', perm === 'granted' ? 'success' : 'warn');
     };
 
     window.toggleBrowserAlerts = async () => {
       if (!state.settings.browserAlerts) {
-        if (!('Notification' in window)) {
-          showToast('Use the .ics Calendar Export below for phone alerts!', 'warn');
-          return;
-        }
+        if (!('Notification' in window)) return showToast('Use the .ics Calendar Export below!', 'warn');
         const perm = await Notification.requestPermission();
-        if (perm !== 'granted') {
-          showToast('Permission denied. Use .ics export instead.', 'error');
-          updateSettingsUI();
-          return;
-        }
+        if (perm !== 'granted') { updateSettingsUI(); return showToast('Permission denied.', 'error'); }
         state.settings.browserAlerts = true;
         showToast('10-min web alerts enabled!', 'success');
       } else {
@@ -1470,119 +1846,82 @@
     };
 
     window.sendTestNotification = async () => {
-      const sample = state.subjects[0]
-        ? `${state.subjects[0].code} (${state.subjects[0].name}) starts in 10 mins!`
-        : 'Class starts in 10 mins!';
+      const sample = state.subjects[0] ? `${state.subjects[0].code} (${state.subjects[0].name}) starts in 10 mins!` : 'Class starts in 10 mins!';
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('BunkSquad · 10-Min Alert', { body: sample });
+        new Notification('BunkSquad ❄️ 10-Min Alert', { body: sample });
         showToast('Test notification sent!', 'success');
-      } else if ('Notification' in window && Notification.permission === 'default') {
-        const perm = await Notification.requestPermission();
-        if (perm === 'granted') {
-          new Notification('BunkSquad · 10-Min Alert', { body: sample });
-          showToast('Test notification sent!', 'success');
-        } else {
-          showToast('Preview: ' + sample, 'info');
-        }
       } else {
         showToast('Preview: ' + sample, 'info');
       }
-      updateSettingsUI();
     };
 
     function checkTenMinuteAlerts() {
-      if (!state.settings.browserAlerts) return;
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-
+      if (!state.settings.browserAlerts || !('Notification' in window) || Notification.permission !== 'granted') return;
       const now = new Date();
       const dateKey = toDateKey(now);
-      if (OFFICIAL_HOLIDAYS[dateKey]) return;
+      if (getMergedHolidaysMap()[dateKey]) return;
 
-      const todayDay = now.getDay();
       const nowMins = now.getHours() * 60 + now.getMinutes();
-
-      state.timetable
-        .filter(sl => sl.day === todayDay)
-        .forEach(sl => {
-          const [h, m] = sl.startTime.split(':').map(Number);
-          const diff = (h * 60 + m) - nowMins;
-          const alertKey = `${dateKey}_${sl.id}`;
-          if (diff <= 10 && diff >= 9 && !notifiedKeys.has(alertKey)) {
-            notifiedKeys.add(alertKey);
-            const sub = state.subjects.find(s => s.id === sl.subjectId);
-            if (sub) {
-              const stats = computeSubjectStats(sub.attended, sub.conducted);
-              new Notification(`BunkSquad: ${sub.code} in ${diff} mins`, {
-                body: `${sub.name} (${stats.pctDisplay}) — ${stats.statusText}`
-              });
-            }
+      state.timetable.filter(sl => sl.day === now.getDay()).forEach(sl => {
+        const [h, m] = sl.startTime.split(':').map(Number);
+        const diff = (h * 60 + m) - nowMins;
+        const key = `${dateKey}_${sl.id}`;
+        if (diff <= 10 && diff >= 9 && !notifiedKeys.has(key)) {
+          notifiedKeys.add(key);
+          const sub = state.subjects.find(s => s.id === sl.subjectId);
+          if (sub) {
+            const st = computeSubjectStats(sub.attended, sub.conducted);
+            new Notification(`BunkSquad: ${sub.code} in ${diff} mins`, {
+              body: `${sub.name} (${st.pctDisplay}) — ${st.statusText}`
+            });
           }
-        });
+        }
+      });
     }
 
-    // 1-Tap Offline-Proof .ics Export
     window.exportICS = () => {
-      if (state.timetable.length === 0) {
-        showToast('Add classes to your timetable first!', 'warn');
-        return;
-      }
-
+      if (state.timetable.length === 0) return showToast('Add classes to your timetable first!', 'warn');
       const pad = (n) => String(n).padStart(2, '0');
       const now = new Date();
       const dtStamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+      const holidays = getMergedHolidaysMap();
 
       const lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//BunkSquad//Even Sem 2026-27//EN',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        'X-WR-CALNAME:BunkSquad · Even Sem 2026-27'
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BunkSquad//NITPY Even Sem 2026-27//EN',
+        'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:BunkSquad · Even Sem 2026-27'
       ];
 
       const semStartDate = parseDateKey(SEM_START);
-
       state.timetable.forEach(sl => {
         const sub = state.subjects.find(s => s.id === sl.subjectId);
         if (!sub) return;
-
         const firstDate = new Date(semStartDate);
-        const offset = (sl.day - firstDate.getDay() + 7) % 7;
-        firstDate.setDate(firstDate.getDate() + offset);
-
+        firstDate.setDate(firstDate.getDate() + ((sl.day - firstDate.getDay() + 7) % 7));
         const [sh, sm] = sl.startTime.split(':').map(Number);
         const [eh, em] = sl.endTime.split(':').map(Number);
         const ymd = `${firstDate.getFullYear()}${pad(firstDate.getMonth() + 1)}${pad(firstDate.getDate())}`;
 
-        const exDates = Object.keys(OFFICIAL_HOLIDAYS)
+        const exDates = Object.keys(holidays)
           .filter(hKey => parseDateKey(hKey).getDay() === sl.day)
           .map(hKey => `${hKey.replace(/-/g, '')}T${pad(sh)}${pad(sm)}00`);
 
         lines.push(
           'BEGIN:VEVENT',
-          `UID:${sl.id}-even2027@bunksquad.app`,
+          `UID:${sl.id}-nitpy2027@bunksquad.app`,
           `DTSTAMP:${dtStamp}`,
           `DTSTART:${ymd}T${pad(sh)}${pad(sm)}00`,
           `DTEND:${ymd}T${pad(eh)}${pad(em)}00`,
           `RRULE:FREQ=WEEKLY;UNTIL=20270430T235959;BYDAY=${ICS_DAYS[sl.day] || 'MO'}`
         );
-
-        if (exDates.length > 0) {
-          lines.push(`EXDATE:${exDates.join(',')}`);
-        }
-
+        if (exDates.length > 0) lines.push(`EXDATE:${exDates.join(',')}`);
         lines.push(
           `SUMMARY:${sub.code} — ${sub.name}`,
-          `DESCRIPTION:Faculty: ${sub.faculty || 'TBA'}\\nKeep ${sub.code} at 75% or above!`,
-          'BEGIN:VALARM',
-          'ACTION:DISPLAY',
+          `DESCRIPTION:Faculty: ${sub.faculty || 'TBA'}\\nKeep ${sub.code} >= 75%!`,
+          'BEGIN:VALARM', 'ACTION:DISPLAY',
           `DESCRIPTION:${sub.code} (${sub.name}) starts in 10 minutes!`,
-          'TRIGGER:-PT10M',
-          'END:VALARM',
-          'END:VEVENT'
+          'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT'
         );
       });
-
       lines.push('END:VCALENDAR');
 
       const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
@@ -1594,22 +1933,65 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-
       showToast('Downloaded bunksquad-even-sem-2027.ics!', 'success');
     };
 
     // =========================================================================
-    // 11. LIVE COUNTDOWN BANNER
+    // 11. RENDERING FUNCTIONS
     // =========================================================================
     function formatTime12h(timeStr) {
       const [h, m] = timeStr.split(':').map(Number);
-      const ampm = h >= 12 ? 'PM' : 'AM';
-      return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${ampm}`;
+      return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`;
+    }
+
+    function renderIdentityUI() {
+      const name = getStudentDisplayName();
+      const roll = extractRollNumber(currentUser?.email);
+      const email = currentUser?.email || '';
+
+      document.getElementById('header-student-name').textContent = name;
+      document.getElementById('header-roll-badge').textContent = roll;
+      document.getElementById('header-admin-badge').classList.toggle('hidden', !isAdminUser);
+
+      document.getElementById('profile-name').textContent = name;
+      document.getElementById('profile-roll').textContent = roll;
+      document.getElementById('profile-email').textContent = email;
+      document.getElementById('profile-admin-badge').classList.toggle('hidden', !isAdminUser);
+
+      const nav = document.getElementById('bottom-nav');
+      const adminBtn = document.getElementById('nav-admin-btn');
+      if (isAdminUser) {
+        nav.classList.remove('grid-cols-4');
+        nav.classList.add('grid-cols-5');
+        adminBtn.classList.remove('hidden');
+      } else {
+        nav.classList.remove('grid-cols-5');
+        nav.classList.add('grid-cols-4');
+        adminBtn.classList.add('hidden');
+      }
+    }
+
+    function renderBroadcastBanner() {
+      const el = document.getElementById('live-broadcast-banner');
+      if (!globalBroadcast || !globalBroadcast.message) {
+        el.classList.add('hidden');
+        return;
+      }
+      const styles = {
+        info: 'bg-sky-500/15 border-sky-400/35 text-sky-200',
+        warning: 'bg-amber-500/15 border-amber-400/35 text-amber-200',
+        holiday: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
+      };
+      const icon = globalBroadcast.type === 'holiday' ? '🎉' : (globalBroadcast.type === 'warning' ? '⚠️' : '📢');
+      el.className = `rounded-2xl p-3.5 border backdrop-blur-md text-xs font-semibold flex items-start gap-2.5 ${styles[globalBroadcast.type] || styles.info}`;
+      el.innerHTML = `<span class="text-base leading-none">${icon}</span><div class="min-w-0"><p class="leading-relaxed">${globalBroadcast.message}</p><p class="text-[10px] opacity-70 mt-1">Squad Notice · Admin</p></div>`;
+      el.classList.remove('hidden');
     }
 
     function updateCountdown() {
       const now = new Date();
       const todayKey = toDateKey(now);
+      const holidays = getMergedHolidaysMap();
       const dot = document.getElementById('countdown-dot');
       const label = document.getElementById('countdown-label');
       const subjEl = document.getElementById('countdown-subject');
@@ -1623,9 +2005,9 @@
         const diffMs = semStart - now;
         const days = Math.floor(diffMs / 86400000);
         const hrs = Math.floor((diffMs % 86400000) / 3600000);
-        dot.className = 'w-2 h-2 rounded-full bg-indigo-400 animate-pulse';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-indigo-400';
-        label.textContent = 'Semester Countdown';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-pulse';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider text-sky-400';
+        label.textContent = '❄️ Semester Countdown';
         subjEl.textContent = 'Classes begin Mon, Jan 4, 2027';
         rangeEl.textContent = 'First slot: PH2002 at 9:55 AM';
         timerEl.textContent = `${days}d ${hrs}h`;
@@ -1633,39 +2015,31 @@
         return;
       }
 
-      if (OFFICIAL_HOLIDAYS[todayKey]) {
+      if (holidays[todayKey]) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         label.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
-        label.textContent = 'Official Holiday';
-        subjEl.textContent = OFFICIAL_HOLIDAYS[todayKey];
+        label.textContent = 'Holiday';
+        subjEl.textContent = holidays[todayKey];
         rangeEl.textContent = 'No regular classes today';
         timerEl.textContent = 'OFF';
         subEl.textContent = 'holiday';
         return;
       }
 
-      const todayDay = now.getDay();
       const nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      const todaySlots = state.timetable
-        .filter(sl => sl.day === todayDay)
-        .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
-      let upcoming = null;
-      let ongoing = null;
+      const todaySlots = state.timetable.filter(sl => sl.day === now.getDay()).sort((a, b) => a.startTime.localeCompare(b.startTime));
+      let upcoming = null, ongoing = null;
 
       for (const sl of todaySlots) {
         const [sh, sm] = sl.startTime.split(':').map(Number);
         const [eh, em] = sl.endTime.split(':').map(Number);
-        const startS = sh * 3600 + sm * 60;
-        const endS = eh * 3600 + em * 60;
-        if (nowSecs >= startS && nowSecs < endS) { ongoing = { sl, rem: endS - nowSecs }; break; }
-        if (nowSecs < startS) { upcoming = { sl, rem: startS - nowSecs }; break; }
+        const sS = sh * 3600 + sm * 60, eS = eh * 3600 + em * 60;
+        if (nowSecs >= sS && nowSecs < eS) { ongoing = { sl, rem: eS - nowSecs }; break; }
+        if (nowSecs < sS) { upcoming = { sl, rem: sS - nowSecs }; break; }
       }
 
       const fmt = (s) => {
-        const hrs = Math.floor(s / 3600);
-        const mins = Math.floor((s % 3600) / 60);
-        const secs = s % 60;
+        const hrs = Math.floor(s / 3600), mins = Math.floor((s % 3600) / 60), secs = s % 60;
         return hrs > 0 ? `${hrs}h ${String(mins).padStart(2, '0')}m` : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
       };
 
@@ -1689,47 +2063,56 @@
         timerEl.textContent = fmt(upcoming.rem);
         subEl.textContent = 'until start';
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-zinc-500';
-        label.className = 'text-[11px] font-bold uppercase tracking-wider text-zinc-400';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        label.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
         label.textContent = todaySlots.length === 0 ? 'No Classes Today' : 'Done For Today';
         subjEl.textContent = todaySlots.length === 0 ? 'Weekend / Free Day' : 'All classes completed';
-        rangeEl.textContent = DAY_NAMES[todayDay];
+        rangeEl.textContent = DAY_NAMES[now.getDay()];
         timerEl.textContent = '✓';
         subEl.textContent = 'relax';
       }
     }
 
-    // =========================================================================
-    // 12. RENDER ALL TABS
-    // =========================================================================
     window.switchTab = (tabName) => {
+      if (tabName === 'admin' && !isAdminUser) return;
       activeTab = tabName;
-      ['today', 'subjects', 'timetable', 'settings'].forEach(t => {
+      ['today', 'subjects', 'timetable', 'settings', 'admin'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isTarget = btn.dataset.tab === tabName;
-        btn.className = isTarget
-          ? 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-indigo-400 bg-indigo-500/15 transition'
-          : 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-zinc-400 hover:text-zinc-200 transition';
+        if (btn.dataset.tab === 'admin') {
+          btn.className = isTarget
+            ? 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-amber-300 bg-amber-500/15 transition'
+            : 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-amber-400/75 hover:text-amber-300 transition';
+        } else {
+          btn.className = isTarget
+            ? 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-sky-400 bg-sky-500/15 transition'
+            : 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-slate-200 transition';
+        }
       });
+      if (tabName === 'admin') {
+        renderAdminHolidaysList();
+        loadAdminRoster();
+      }
       renderAll();
     };
 
     function renderTodayTab() {
       const d = parseDateKey(selectedDateKey);
       const dow = d.getDay();
+      const holidays = getMergedHolidaysMap();
       document.getElementById('today-date-picker').value = selectedDateKey;
       document.getElementById('btn-jump-day1').classList.toggle('hidden', selectedDateKey >= SEM_START);
 
       const bannerEl = document.getElementById('today-event-banner');
-      if (OFFICIAL_HOLIDAYS[selectedDateKey]) {
+      if (holidays[selectedDateKey]) {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200 text-xs font-semibold flex items-center gap-2';
-        bannerEl.innerHTML = `<span>Official Holiday:</span><strong class="text-emerald-300">${OFFICIAL_HOLIDAYS[selectedDateKey]}</strong>`;
+        bannerEl.innerHTML = `<span>🎉 Holiday:</span><strong class="text-emerald-300">${holidays[selectedDateKey]}</strong>`;
         bannerEl.classList.remove('hidden');
       } else if (EXAM_AND_EVENT_DAYS[selectedDateKey]) {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-amber-500/10 border-amber-500/30 text-amber-200 text-xs font-semibold flex items-center gap-2';
-        bannerEl.innerHTML = `<span>Academic Event:</span><strong class="text-amber-300">${EXAM_AND_EVENT_DAYS[selectedDateKey]}</strong>`;
+        bannerEl.innerHTML = `<span>📅 Event:</span><strong class="text-amber-300">${EXAM_AND_EVENT_DAYS[selectedDateKey]}</strong>`;
         bannerEl.classList.remove('hidden');
       } else {
         bannerEl.classList.add('hidden');
@@ -1738,20 +2121,12 @@
       document.getElementById('today-heading').textContent = `${DAY_NAMES[dow]}'s Classes`;
       document.getElementById('today-date-sub').textContent = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 
-      const daySlots = state.timetable
-        .filter(sl => sl.day === dow)
-        .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
+      const daySlots = state.timetable.filter(sl => sl.day === dow).sort((a, b) => a.startTime.localeCompare(b.startTime));
       document.getElementById('today-count-badge').textContent = `${daySlots.length} ${daySlots.length === 1 ? 'slot' : 'slots'}`;
 
       const listEl = document.getElementById('today-list');
       if (daySlots.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-8 text-center">
-            <p class="text-sm font-semibold text-zinc-300">No classes scheduled for ${DAY_NAMES[dow]}.</p>
-            <p class="text-xs text-zinc-500 mt-1">Use the date arrows above or check the Timetable tab.</p>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="frost-card rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-slate-300">No classes scheduled for ${DAY_NAMES[dow]}.</p></div>`;
         return;
       }
 
@@ -1759,50 +2134,27 @@
         const sub = state.subjects.find(s => s.id === sl.subjectId);
         if (!sub) return '';
         const stats = computeSubjectStats(sub.attended, sub.conducted);
-        const log = state.logs[`${selectedDateKey}_${sl.id}`];
-        const status = log ? log.status : null;
-
+        const status = state.logs[`${selectedDateKey}_${sl.id}`]?.status || null;
         return `
-          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+          <div class="frost-card rounded-2xl p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-zinc-800 text-indigo-300">${sub.code}</span>
-                  <span class="text-xs font-medium text-zinc-400">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                  <span class="text-xs font-medium text-slate-400">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
                 </div>
                 <h4 class="text-sm font-bold text-white truncate mt-1.5">${sub.name}</h4>
                 <p class="text-[11px] font-medium ${stats.textClass} mt-0.5">${stats.statusText}</p>
               </div>
-              <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl border ${stats.badgeClass}">
-                ${stats.pctDisplay}
-              </span>
+              <span class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-xl border ${stats.badgeClass}">${stats.pctDisplay}</span>
             </div>
-
             <div class="grid grid-cols-3 gap-2 pt-0.5">
               <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'present')"
-                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
-                  status === 'present'
-                    ? 'bg-emerald-500 text-zinc-950 border-emerald-400 shadow-md shadow-emerald-500/20'
-                    : 'bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-emerald-500/40'
-                }">
-                ✓ Present
-              </button>
+                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'present' ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-950/90 text-slate-300 border-slate-800'}">✓ Present</button>
               <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'bunked')"
-                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
-                  status === 'bunked'
-                    ? 'bg-rose-500 text-white border-rose-400 shadow-md shadow-rose-500/20'
-                    : 'bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-rose-500/40'
-                }">
-                ✕ Bunked
-              </button>
+                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'bunked' ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-950/90 text-slate-300 border-slate-800'}">✕ Bunked</button>
               <button onclick="window.markDateSlot('${selectedDateKey}', '${sl.id}', '${sub.id}', 'cancelled')"
-                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${
-                  status === 'cancelled'
-                    ? 'bg-zinc-700 text-white border-zinc-600'
-                    : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:border-zinc-700'
-                }">
-                No Class
-              </button>
+                class="py-2.5 rounded-xl text-xs font-bold border transition active:scale-95 ${status === 'cancelled' ? 'bg-slate-700 text-white border-slate-600' : 'bg-slate-950/90 text-slate-400 border-slate-800'}">No Class</button>
             </div>
           </div>
         `;
@@ -1817,118 +2169,79 @@
       const bannerEl = document.getElementById('subjects-alert-banner');
       if (dangerSubs.length > 0) {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-rose-500/10 border-rose-500/30 flex items-center justify-between';
-        bannerEl.innerHTML = `
-          <div>
-            <p class="text-xs font-extrabold text-rose-300">${dangerSubs.length} ${dangerSubs.length === 1 ? 'Subject' : 'Subjects'} Below 75%</p>
-            <p class="text-[11px] text-rose-200/80 mt-0.5">Attend consecutive classes to recover.</p>
-          </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300">${safeSubs.length}/${state.subjects.length} Safe</span>
-        `;
+        bannerEl.innerHTML = `<div><p class="text-xs font-extrabold text-rose-300">${dangerSubs.length} Below 75%</p><p class="text-[11px] text-rose-200/80 mt-0.5">Attend consecutive classes to recover.</p></div><span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300">${safeSubs.length}/${state.subjects.length} Safe</span>`;
       } else {
         bannerEl.className = 'rounded-2xl p-3.5 border bg-emerald-500/10 border-emerald-500/30 flex items-center justify-between';
-        bannerEl.innerHTML = `
-          <div>
-            <p class="text-xs font-extrabold text-emerald-300">${state.subjects.length}/${state.subjects.length} Subjects Safe</p>
-            <p class="text-[11px] text-emerald-200/80 mt-0.5">Every subject meets the 75% mandate.</p>
-          </div>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300">All Clear</span>
-        `;
+        bannerEl.innerHTML = `<div><p class="text-xs font-extrabold text-emerald-300">${state.subjects.length}/${state.subjects.length} Subjects Safe</p><p class="text-[11px] text-emerald-200/80 mt-0.5">Every subject meets the 75% mandate.</p></div><span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300">All Clear</span>`;
       }
 
       document.getElementById('filter-all').textContent = `All (${state.subjects.length})`;
       document.getElementById('filter-danger').textContent = `At Risk (${dangerSubs.length})`;
       document.getElementById('filter-safe').textContent = `Safe (${safeSubs.length})`;
       ['all', 'danger', 'safe'].forEach(f => {
-        const btn = document.getElementById(`filter-${f}`);
-        btn.className = subjectFilter === f
-          ? 'py-2 rounded-xl text-xs font-bold bg-zinc-800 text-white shadow transition'
-          : 'py-2 rounded-xl text-xs font-bold text-zinc-400 hover:text-zinc-200 transition';
+        document.getElementById(`filter-${f}`).className = subjectFilter === f
+          ? 'py-2 rounded-xl text-xs font-bold bg-slate-800 text-white shadow transition'
+          : 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 transition';
       });
 
-      let filtered = state.subjects;
-      if (subjectFilter === 'danger') filtered = dangerSubs;
-      if (subjectFilter === 'safe') filtered = safeSubs;
-
+      const filtered = subjectFilter === 'danger' ? dangerSubs : (subjectFilter === 'safe' ? safeSubs : state.subjects);
       const listEl = document.getElementById('subjects-list');
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-8 text-center text-xs text-zinc-400">No subjects match this filter.</div>`;
+        listEl.innerHTML = `<div class="frost-card rounded-2xl p-8 text-center text-xs text-slate-400">No subjects match this filter.</div>`;
         return;
       }
 
-      const radius = 26;
-      const circumference = 2 * Math.PI * radius;
-
+      const radius = 26, circ = 2 * Math.PI * radius;
       listEl.innerHTML = filtered.map(sub => {
         const stats = computeSubjectStats(sub.attended, sub.conducted);
-        const offset = stats.tier === 'unstarted'
-          ? circumference
-          : circumference - (Math.min(100, stats.pct) / 100) * circumference;
-        const canUndo = undoStacks[sub.id] && undoStacks[sub.id].length > 0;
-
+        const offset = stats.tier === 'unstarted' ? circ : circ - (Math.min(100, stats.pct) / 100) * circ;
+        const canUndo = undoStacks[sub.id]?.length > 0;
         const totalSemT = totalSlotsMap[sub.id] || 0;
         const maxSemBunks = Math.floor(0.25 * totalSemT);
-        const bunksUsed = Math.max(0, sub.conducted - sub.attended);
-        const remSemBunks = maxSemBunks - bunksUsed;
+        const remSemBunks = maxSemBunks - Math.max(0, sub.conducted - sub.attended);
 
         return `
-          <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 space-y-3">
+          <div class="frost-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center gap-3.5">
               <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
                 <svg class="w-16 h-16" viewBox="0 0 64 64">
-                  <circle cx="32" cy="32" r="${radius}" fill="none" stroke="#27272a" stroke-width="5.5" />
+                  <circle cx="32" cy="32" r="${radius}" fill="none" stroke="#1e293b" stroke-width="5.5" />
                   <circle class="progress-ring-circle" cx="32" cy="32" r="${radius}" fill="none"
                     stroke="${stats.colorHex}" stroke-width="5.5" stroke-linecap="round"
-                    stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" />
+                    stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
                 </svg>
                 <span class="absolute text-xs font-extrabold tabular-nums text-white">${stats.tier === 'unstarted' ? '0%' : Math.round(stats.pct) + '%'}</span>
               </div>
-
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-zinc-800 text-indigo-300">${sub.code}</span>
-                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800">${sub.credits ?? 3} Credits</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-950 text-slate-400 border border-slate-800">${sub.credits ?? 3}C</span>
                   </div>
-                  <button onclick="window.openSubjectModal('${sub.id}')" class="text-[11px] font-semibold text-zinc-400 hover:text-white px-2 py-0.5 rounded-lg hover:bg-zinc-800 transition">
-                    Edit
-                  </button>
+                  <button onclick="window.openSubjectModal('${sub.id}')" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg hover:bg-slate-800">Edit</button>
                 </div>
                 <h3 class="text-sm font-bold text-white truncate mt-1">${sub.name}</h3>
-                <p class="text-[11px] text-zinc-400 truncate">${sub.faculty || 'Faculty TBA'}</p>
-                <div class="flex items-center gap-2 mt-1 text-xs text-zinc-400">
-                  <span class="font-bold text-zinc-200">${sub.attended}/${sub.conducted}</span>
+                <p class="text-[11px] text-slate-400 truncate">${sub.faculty || 'Faculty TBA'}</p>
+                <div class="flex items-center gap-2 mt-1 text-xs text-slate-400">
+                  <span class="font-bold text-slate-200">${sub.attended}/${sub.conducted}</span>
                   <span>•</span>
-                  <span>If bunk next: <strong class="text-zinc-200">${stats.ifBunkPct}%</strong></span>
+                  <span>If bunk next: <strong class="text-slate-200">${stats.ifBunkPct}%</strong></span>
                 </div>
               </div>
             </div>
-
             <div class="px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-between ${stats.badgeClass}">
               <span>${stats.statusText}</span>
               <span class="tabular-nums">${stats.pctDisplay}</span>
             </div>
-
-            <div class="px-3 py-2 rounded-xl bg-zinc-950/90 border border-zinc-800/90 flex items-center justify-between text-[11px]">
-              <span class="text-zinc-400">Sem Total: <strong class="text-zinc-200">${totalSemT}</strong></span>
-              <span class="text-zinc-400">Max Bunks: <strong class="text-indigo-300">${maxSemBunks}</strong></span>
+            <div class="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800/90 flex items-center justify-between text-[11px]">
+              <span class="text-slate-400">Sem Total: <strong class="text-slate-200">${totalSemT}</strong></span>
+              <span class="text-slate-400">Max Bunks: <strong class="text-sky-300">${maxSemBunks}</strong></span>
               <span class="font-bold ${remSemBunks < 0 ? 'text-rose-400' : 'text-emerald-400'}">Left: ${remSemBunks}</span>
             </div>
-
             <div class="flex items-center gap-2">
-              <button onclick="window.quickMarkSubject('${sub.id}', true)"
-                class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs active:scale-95 transition">
-                + Present
-              </button>
-              <button onclick="window.quickMarkSubject('${sub.id}', false)"
-                class="flex-1 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-95 transition">
-                + Bunked
-              </button>
-              <button onclick="window.undoSubject('${sub.id}')" ${canUndo ? '' : 'disabled'}
-                class="px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold transition ${
-                  canUndo ? 'text-zinc-200 hover:bg-zinc-800 active:scale-95' : 'text-zinc-600 opacity-50 cursor-not-allowed'
-                }">
-                Undo
-              </button>
+              <button onclick="window.quickMarkSubject('${sub.id}', true)" class="flex-1 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs active:scale-95 transition">+ Present</button>
+              <button onclick="window.quickMarkSubject('${sub.id}', false)" class="flex-1 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs active:scale-95 transition">+ Bunked</button>
+              <button onclick="window.undoSubject('${sub.id}')" ${canUndo ? '' : 'disabled'} class="px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold ${canUndo ? 'text-slate-200' : 'text-slate-600 opacity-50'}">Undo</button>
             </div>
           </div>
         `;
@@ -1936,95 +2249,97 @@
     }
 
     function renderTimetableTab() {
-      const pillsEl = document.getElementById('day-pills');
-      pillsEl.innerHTML = [1, 2, 3, 4, 5, 6].map(d => `
+      document.getElementById('day-pills').innerHTML = [1, 2, 3, 4, 5].map(d => `
         <button onclick="window.selectTimetableDay(${d})"
-          class="py-2 rounded-xl text-xs font-bold transition ${
-            selectedTimetableDay === d
-              ? 'bg-indigo-500 text-white shadow'
-              : 'text-zinc-400 hover:text-zinc-200'
-          }">
+          class="py-2 rounded-xl text-xs font-bold transition ${selectedTimetableDay === d ? 'bg-sky-500 text-slate-950 shadow' : 'text-slate-400 hover:text-slate-200'}">
           ${DAY_SHORT[d]}
         </button>
       `).join('');
 
-      const daySlots = state.timetable
-        .filter(sl => sl.day === selectedTimetableDay)
-        .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
+      const daySlots = state.timetable.filter(sl => sl.day === selectedTimetableDay).sort((a, b) => a.startTime.localeCompare(b.startTime));
       const listEl = document.getElementById('timetable-list');
+
       if (daySlots.length === 0) {
-        listEl.innerHTML = `
-          <div class="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-8 text-center">
-            <p class="text-sm font-semibold text-zinc-300">No classes on ${DAY_NAMES[selectedTimetableDay]}</p>
-            <p class="text-xs text-zinc-500 mt-1">Tap + Add Class Slot to schedule a class.</p>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="frost-card rounded-2xl p-8 text-center"><p class="text-sm font-semibold text-slate-300">No classes on ${DAY_NAMES[selectedTimetableDay]}</p></div>`;
       } else {
         listEl.innerHTML = daySlots.map(sl => {
           const sub = state.subjects.find(s => s.id === sl.subjectId);
           if (!sub) return '';
           return `
-            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="frost-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-zinc-800 text-indigo-300">${sub.code}</span>
-                  <span class="text-xs font-semibold text-zinc-300">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-sky-300">${sub.code}</span>
+                  <span class="text-xs font-semibold text-slate-300">${formatTime12h(sl.startTime)} – ${formatTime12h(sl.endTime)}</span>
                 </div>
                 <p class="text-sm font-bold text-white truncate mt-1">${sub.name}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="window.openSlotModal('${sl.id}')"
-                  class="px-2.5 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-300 active:scale-95 transition">
-                  Edit
-                </button>
-                <button onclick="window.deleteSlot('${sl.id}')" aria-label="Delete slot"
-                  class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-400 active:scale-95 transition">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                  </svg>
-                </button>
+                <button onclick="window.openSlotModal('${sl.id}')" class="px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-300">Edit</button>
+                <button onclick="window.deleteSlot('${sl.id}')" class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400">✕</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // Render Academic Calendar Overview
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
+      // Academic Calendar Timeline (merged with admin sudden holidays)
+      const combinedTimeline = [
+        ...BASE_CALENDAR_TIMELINE,
+        ...adminHolidays.map(h => ({ start: h.date, end: h.date, title: `${h.name} (Admin)`, type: 'holiday' }))
+      ].sort((a, b) => a.start.localeCompare(b.start));
+
+      const today = new Date(); today.setHours(0, 0, 0, 0);
       const typeStyles = {
         holiday: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
         exam: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
         event: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-        milestone: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+        milestone: 'bg-sky-500/15 text-sky-300 border-sky-500/30'
       };
       const fmtDate = (str) => parseDateKey(str).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-      document.getElementById('calendar-timeline').innerHTML = CALENDAR_TIMELINE.map(ev => {
-        const sDate = parseDateKey(ev.start);
-        const eDate = parseDateKey(ev.end);
+      document.getElementById('calendar-timeline').innerHTML = combinedTimeline.map(ev => {
+        const sDate = parseDateKey(ev.start), eDate = parseDateKey(ev.end);
         const diffDays = Math.ceil((sDate - today) / 86400000);
         const isPast = eDate < today;
         const dateLabel = ev.start === ev.end ? fmtDate(ev.start) : `${fmtDate(ev.start)} – ${fmtDate(ev.end)}`;
         const badge = isPast ? 'Done' : (diffDays <= 0 ? 'Ongoing' : `in ${diffDays}d`);
-
         return `
-          <div class="bg-zinc-950/90 border border-zinc-800/80 rounded-xl p-3 flex items-center justify-between gap-2 ${isPast ? 'opacity-50' : ''}">
+          <div class="bg-slate-950/90 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between gap-2 ${isPast ? 'opacity-50' : ''}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${typeStyles[ev.type]}">${ev.type}</span>
-                <span class="text-[11px] font-semibold text-zinc-400">${dateLabel}</span>
+                <span class="text-[11px] font-semibold text-slate-400">${dateLabel}</span>
               </div>
               <p class="text-xs font-bold text-white mt-1 truncate">${ev.title}</p>
             </div>
-            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">${badge}</span>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">${badge}</span>
           </div>
         `;
       }).join('');
     }
 
+    function updateSettingsUI() {
+      const statusEl = document.getElementById('notif-perm-status');
+      statusEl.textContent = ('Notification' in window)
+        ? `Permission: ${Notification.permission.toUpperCase()}`
+        : 'Browser alerts unsupported — use .ics export below';
+
+      const setToggle = (btnId, knobId, on) => {
+        const b = document.getElementById(btnId), k = document.getElementById(knobId);
+        b.classList.toggle('bg-sky-500', on);
+        b.classList.toggle('bg-slate-800', !on);
+        k.classList.toggle('translate-x-5', on);
+        k.classList.toggle('bg-slate-950', on);
+        k.classList.toggle('bg-slate-400', !on);
+      };
+      setToggle('btn-toggle-alerts', 'toggle-alerts-knob', state.settings.browserAlerts);
+      setToggle('btn-toggle-exclude', 'toggle-exclude-knob', state.settings.excludeExamEventDays);
+    }
+
     function renderAll() {
+      renderIdentityUI();
+      renderBroadcastBanner();
       updateCountdown();
       renderTodayTab();
       renderSubjectsTab();
@@ -2033,21 +2348,35 @@
     }
 
     // =========================================================================
-    // 13. BOOTSTRAP & AUTH LISTENER
+    // 12. BOOTSTRAP & STRICT @nitpy.ac.in AUTH GUARD
     // =========================================================================
     onAuthStateChanged(auth, async (user) => {
       document.getElementById('loading-screen').classList.add('hidden');
 
       if (user) {
-        isGuestMode = false;
+        if (!isNitpyEmail(user.email)) {
+          await signOut(auth);
+          currentUser = null;
+          isAdminUser = false;
+          document.getElementById('app-shell').classList.add('hidden');
+          document.getElementById('auth-screen').classList.remove('hidden');
+          showAuthError('Access denied: Please sign in using your @nitpy.ac.in college email ID.');
+          return;
+        }
+
         currentUser = user;
+        isAdminUser = user.email.trim().toLowerCase() === ADMIN_EMAIL;
+
         document.getElementById('auth-screen').classList.add('hidden');
         document.getElementById('app-shell').classList.remove('hidden');
-        document.getElementById('profile-email').textContent = user.displayName || user.email || 'Signed In';
-        document.getElementById('profile-mode').textContent = user.email ? `${user.email} · Private Cloud Sync` : 'Private Cloud Sync';
+
         await loadCloudState(user.uid);
-      } else if (!isGuestMode) {
+        await registerMemberDirectory();
+        startGlobalConfigListeners();
+      } else {
+        stopGlobalConfigListeners();
         currentUser = null;
+        isAdminUser = false;
         document.getElementById('app-shell').classList.add('hidden');
         document.getElementById('auth-screen').classList.remove('hidden');
       }
